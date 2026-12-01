@@ -589,6 +589,60 @@ details.more[open] summary {
   margin-bottom: 0.4rem;
 }
 
+/* ---------- Experience and other dated entries ---------- */
+
+.content-column .entry-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry-list .entry {
+  margin: 0;
+  padding: 1rem 0 1.05rem;
+  border-bottom: 1px solid var(--ink-faint);
+}
+
+.entry-list .entry:first-child {
+  padding-top: 0.4rem;
+}
+
+.entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.content-column .entry-head p {
+  margin: 0;
+}
+
+.entry-role {
+  color: var(--ink-soft);
+}
+
+.entry-years {
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.content-column .entry ul {
+  margin: 0.55rem 0 0;
+}
+
+.content-column .entry li {
+  margin: 0.3rem 0;
+}
+
+.content-column .plain-list {
+  margin: 0;
+}
+
 /* Small uppercase label used for sub-headings inside a section */
 .sub-label {
   margin: 2.4rem 0 0.4rem !important;
@@ -779,6 +833,11 @@ h2 + .sub-label {
   .project-demo {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.1rem;
+  }
+
+  .entry-head {
+    flex-direction: column-reverse;
+    gap: 0.2rem;
   }
 
   .footer-inner {
