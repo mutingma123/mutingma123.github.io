@@ -668,6 +668,38 @@ h2 + .sub-label {
   border-top: 1px solid var(--line);
 }
 
+.footer-visitors {
+  display: flex;
+  width: min(calc(100% - 4rem), var(--page-width));
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  margin: 0 auto;
+  padding: 2.75rem 0 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.visitor-copy {
+  max-width: 30rem;
+}
+
+.visitor-copy .sub-label {
+  margin: 0 0 0.5rem !important;
+}
+
+.visitor-copy .note {
+  margin: 0;
+}
+
+.visitor-map {
+  width: 340px;
+  max-width: 100%;
+  min-height: 167px;
+  flex: none;
+  border: 1px solid var(--line);
+  background: #2f5a78;
+}
+
 .footer-inner {
   display: flex;
   width: min(calc(100% - 4rem), var(--page-width));
@@ -735,8 +767,15 @@ h2 + .sub-label {
   .nav-inner,
   .hero-inner,
   .content-shell,
+  .footer-visitors,
   .footer-inner {
     width: min(calc(100% - 2.25rem), var(--page-width));
+  }
+
+  .footer-visitors {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.4rem;
   }
 
   .nav-inner {
@@ -874,6 +913,7 @@ h2 + .sub-label {
 
 @media print {
   .site-nav,
+  .footer-visitors,
   .hero-canvas,
   .hero-lattice,
   .hero-scroll,
