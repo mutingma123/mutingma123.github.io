@@ -1,0 +1,95 @@
+"""Refresh data/visitors.json from GoatCounter.
+
+Writes country totals only: no pages, referrers, times, browsers or anything
+about a single visit ever leaves the private dashboard.
+
+Environment:
+  GOATCOUNTER_SITE   the site code, as in https://CODE.goatcounter.com
+  GOATCOUNTER_TOKEN  an API token with the "read statistics" permission
+"""
+import datetime
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+SITE = os.environ.get("GOATCOUNTER_SITE", "").strip()
+TOKEN = os.environ.get("GOATCOUNTER_TOKEN", "").strip()
+SINCE = "2026-12-01"
+OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "visitors.json")
+
+
+def get(path, **params):
+    url = f"https://{SITE}.goatcounter.com/api/v0/{path}?{urllib.parse.urlencode(params)}"
+    request = urllib.request.Request(url, headers={
+        "Authorization": f"Bearer {TOKEN}",
+        "Content-Type": "application/json",
+        "User-Agent": "visitor-map-updater",
+    })
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code == 429 and attempt < 3:
+                time.sleep(2 + attempt * 2)
+                continue
+            detail = error.read().decode("utf-8", "replace")[:300]
+            sys.exit(f"GoatCounter answered {error.code} for {path}: {detail}")
+    sys.exit(f"GoatCounter kept rate-limiting {path}")
+
+
+def main():
+    if not SITE or not TOKEN:
+        print("::warning::GOATCOUNTER_TOKEN is not set, so the visitor map was not refreshed.")
+        return
+
+    now = datetime.datetime.now(datetime.timezone.utc)
+    window = {
+        "start": f"{SINCE}T00:00:00Z",
+        "end": now.replace(minute=0, second=0, microsecond=0).strftime("%Y-%m-%dT%H:00:00Z"),
+    }
+
+    countries = {}
+    offset = 0
+    while True:
+        page = get("stats/locations", limit=100, offset=offset, **window)
+        rows = page.get("stats") or []
+        for row in rows:
+            code = (row.get("id") or "").upper()
+            count = int(row.get("count") or 0)
+            if len(code) == 2 and code.isalpha() and count > 0:
+                entry = countries.setdefault(code, {"code": code, "name": row.get("name") or code, "count": 0})
+                entry["count"] += count
+        if not page.get("more") or not rows:
+            break
+        offset += len(rows)
+        time.sleep(0.5)
+
+    time.sleep(0.5)
+    total = int(get("stats/total", **window).get("total") or 0)
+
+    ranked = sorted(countries.values(), key=lambda c: (-c["count"], c["name"]))
+    new = {"since": SINCE, "total": total, "countries": ranked}
+
+    try:
+        with open(OUT) as handle:
+            old = json.load(handle)
+    except (OSError, ValueError):
+        old = {}
+    if {key: old.get(key) for key in new} == new:
+        print("No change in the totals.")
+        return
+
+    new = {"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), **new}
+    with open(OUT, "w") as handle:
+        json.dump(new, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+    print(f"Wrote {total} visits from {len(ranked)} countries.")
+
+
+if __name__ == "__main__":
+    main()
