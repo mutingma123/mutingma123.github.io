@@ -438,6 +438,52 @@ video {
   white-space: nowrap;
 }
 
+/* ---------- Publications and other itemized lists ---------- */
+
+.content-column .pub-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub-list > li {
+  position: relative;
+  margin: 0;
+  padding: 0.8rem 0 0.9rem 1.6rem;
+  line-height: 1.58;
+}
+
+.pub-list > li::before {
+  position: absolute;
+  top: 1.42rem;
+  left: 0.1rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1px solid var(--slate-light);
+  content: "";
+  transform: rotate(30deg);
+}
+
+.pub-links {
+  white-space: nowrap;
+}
+
+.pub-links a {
+  margin-left: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.pub-note {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 /* Small uppercase label used for sub-headings inside a section */
 .sub-label {
   margin: 2.4rem 0 0.4rem !important;
