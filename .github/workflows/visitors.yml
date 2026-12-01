@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
+    inputs:
+      diagnose:
+        description: "Only test the GoatCounter connection and print request statuses"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,6 +31,7 @@ jobs:
         env:
           GOATCOUNTER_SITE: donaldma
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          DIAGNOSE: ${{ inputs.diagnose }}
         run: python3 .github/scripts/update_visitors.py
 
       - name: Commit the new totals

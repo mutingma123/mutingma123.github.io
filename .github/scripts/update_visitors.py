@@ -42,7 +42,40 @@ def get(path, **params):
     sys.exit(f"GoatCounter kept rate-limiting {path}")
 
 
+def diagnose():
+    """Print only the status of a few requests. Response bodies are never
+    printed, because the run log of a public repository is public."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    end = now.replace(minute=0, second=0, microsecond=0).strftime("%Y-%m-%dT%H:00:00Z")
+    window = urllib.parse.urlencode({"start": f"{SINCE}T00:00:00Z", "end": end})
+    print(f"site code length {len(SITE)}, token length {len(TOKEN)}")
+    for path in ("me", "stats/total", "stats/locations", f"stats/total?{window}",
+                 f"stats/locations?{window}", f"stats/locations?limit=100&offset=0&{window}",
+                 "stats/browsers", "paths"):
+        for with_type in (True, False):
+            headers = {"Authorization": f"Bearer {TOKEN}", "User-Agent": "visitor-map-updater"}
+            if with_type:
+                headers["Content-Type"] = "application/json"
+            request = urllib.request.Request(f"https://{SITE}.goatcounter.com/api/v0/{path}", headers=headers)
+            try:
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    body = json.load(response)
+                    rows = body.get("stats")
+                    note = f"ok, {len(rows)} rows" if isinstance(rows, list) else "ok"
+                    status = response.status
+            except urllib.error.HTTPError as error:
+                status = error.code
+                try:
+                    note = str(json.loads(error.read().decode("utf-8", "replace")).get("error"))[:120]
+                except ValueError:
+                    note = "unreadable error"
+            print(f"{status}  content-type={'yes' if with_type else 'no '}  {path.split('?')[0]}{' +window' if '?' in path else ''}{' +limit' if 'limit=' in path else ''}  {note}")
+            time.sleep(0.6)
+
+
 def main():
+    if os.environ.get("DIAGNOSE") == "true":
+        return diagnose()
     if not SITE or not TOKEN:
         print("::warning::GOATCOUNTER_TOKEN is not set, so the visitor map was not refreshed.")
         return
