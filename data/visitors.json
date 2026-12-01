@@ -1,6 +1,12 @@
 {
-  "updated": null,
+  "updated": "2026-12-01T23:17:13Z",
   "since": "2026-12-01",
-  "total": 0,
-  "countries": []
+  "total": 1,
+  "countries": [
+    {
+      "code": "US",
+      "name": "United States",
+      "count": 1
+    }
+  ]
 }
