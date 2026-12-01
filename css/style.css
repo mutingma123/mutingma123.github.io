@@ -395,6 +395,49 @@ video {
   line-height: 0.78;
 }
 
+/* ---------- News ---------- */
+
+.content-column .news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.6rem minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0.62rem 0 0.62rem 1.6rem;
+  border-bottom: 1px solid var(--ink-faint);
+}
+
+.news-list li:last-child {
+  border-bottom: 0;
+}
+
+.news-list li::before {
+  position: absolute;
+  top: 1.2rem;
+  left: 0.1rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  background: var(--crimson);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.news-list time {
+  padding-top: 0.2rem;
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 /* Small uppercase label used for sub-headings inside a section */
 .sub-label {
   margin: 2.4rem 0 0.4rem !important;
@@ -570,6 +613,11 @@ h2 + .sub-label {
   .content-column > section > h2 {
     margin-top: 3.75rem;
     font-size: 1.8rem;
+  }
+
+  .news-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
   }
 
   .footer-inner {
