@@ -27,6 +27,7 @@
           <a href="#biography">About</a>
           <a href="#news">News</a>
           <a href="#publications">Publications</a>
+          <a href="#projects">Projects</a>
         </div>
       </div>
     </nav>
@@ -135,6 +136,75 @@
           <p class="sub-label">Under review</p>
           <p>Two manuscripts are under review, one on stochastic search and one on intersection scheduling.</p>
         </section>
+
+        <section aria-labelledby="projects">
+          <h2 id="projects">Projects</h2>
+
+          <p class="sub-label">AI systems and benchmarks</p>
+          <article class="project">
+            <p class="project-meta">Benchmark task &middot; 2026</p>
+            <h3>Rural referral continuity</h3>
+            <p>A rural referral hub has to buy capacity contracts (locum sessions, assistant shifts, van runs, review time, and backup video links) before it knows what kind of week is coming. In each of seven possible weeks it then books every referral into one complete episode of care, or leaves it uncompleted. The task is a two-stage stochastic integer program that minimizes weighted missed care first and cost second, and it tests whether an AI agent can model and solve a hard optimization problem on its own. It was submitted to Terminal-Bench-Science, a benchmark of research workflows for AI agents, and is now in review.</p>
+            <p class="project-links"><a href="https://github.com/harbor-framework/terminal-bench-science/pull/3034">pull request</a><a href="https://github.com/harbor-framework/terminal-bench-science/discussions/2980">task proposal</a><a href="https://www.terminal-bench-science.ai">benchmark</a></p>
+          </article>
+          <article class="project">
+            <p class="project-meta">Research code &middot; 2026 &middot; with Jiaqi Gong</p>
+            <h3>Model assignment and human review in AI-agent workflows</h3>
+            <p>When AI agents hand work to one another, one early mistake can spread through everything built on it. This two-stage stochastic model assigns a language model and a human-review decision to each task in a workflow, using the shape of the workflow to limit how far errors travel. The experiments follow errors across handoffs on synthetic workflows and on an evidence-synthesis workflow calibrated on traces from four open-weight language models.</p>
+            <p class="project-links"><a href="https://github.com/mutingma123/agent-workflow-review-planning">code</a></p>
+          </article>
+
+          <p class="sub-label">Mobility and energy systems</p>
+          <article class="project">
+            <p class="project-meta">Open-source software &middot; 2026</p>
+            <h3>TRADE</h3>
+            <p>A Gurobi-based scheduler for conflict-cell events at an intersection. It turns each schedule into continuous vehicle trajectories, validates them, and evaluates delay and stochastic collision costs against first-come-first-served, actuated-signal, and all-way-stop control.</p>
+            <p class="project-links"><a href="https://github.com/mutingma123/TRADE">code</a><a href="https://doi.org/10.5281/zenodo.23347048">Zenodo</a></p>
+          </article>
+          <article class="project">
+            <p class="project-meta">Companion code &middot; ITOR 2026</p>
+            <h3>DP<sup>2</sup>: dynamic programming with dominance pruning</h3>
+            <p>A Python framework for scheduling connected and autonomous vehicles at a reservation-based intersection. It compares dynamic programming with dominance pruning against the prior dynamic program and against Gurobi.</p>
+            <p class="project-links"><a href="https://github.com/mutingma123/ITOR_DP2">code</a><a href="https://doi.org/10.1111/itor.70223">paper</a></p>
+          </article>
+          <article class="project">
+            <p class="project-meta">Companion code &middot; Pattern Recognition 2025</p>
+            <h3>C2SLM: sparse learning for electric vehicle demand</h3>
+            <p>An R implementation of the correlation-based clustering-assisted sparse learning model. It selects features on panel data and forecasts electric vehicle market demand, and it grew out of the Alabama Mobility and Power Center project.</p>
+            <p class="project-links"><a href="https://github.com/mutingma123/C2SLM">code</a><a href="https://doi.org/10.1016/j.patcog.2025.111984">paper</a></p>
+          </article>
+          <article class="project">
+            <p class="project-meta">Open-source software &middot; 2026</p>
+            <h3>BiCAVO</h3>
+            <p>A Python framework for bi-objective mixed-integer optimization of connected and automated vehicle trajectories, with Pareto frontier analysis.</p>
+            <p class="project-links"><a href="https://zenodo.org/records/18356176">Zenodo</a></p>
+          </article>
+
+          <p class="sub-label">Optimization methods and demos</p>
+          <article class="project project-demo">
+            <div>
+              <p class="project-meta">Prototype demo &middot; 2026</p>
+              <h3>The simplex method on a polytope in &#8477;<sup>3</sup></h3>
+              <p>An interactive prototype that steps through the simplex method on a linear program in three variables. Each pivot shows the entering variable, the ratio test, and the move to the next vertex of the polytope, next to a 3D view that can be rotated.</p>
+              <p class="project-links"><a href="/simplex3d/">open the demo</a></p>
+            </div>
+            <a class="project-figure" href="/simplex3d/" aria-label="Open the interactive 3D simplex demo">
+              <video src="/simplex3d/simplex-polytope-3d.mp4" width="968" height="726" autoplay muted loop playsinline preload="metadata" data-autoplay></video>
+            </a>
+          </article>
+          <article class="project">
+            <p class="project-meta">Notebooks &middot; 2025</p>
+            <h3>Linear programming on a Platonic octahedron</h3>
+            <p>Three Jupyter notebooks that connect primal-dual theory, the simplex tableau, and 3D geometry on the octahedron, solved with Gurobi.</p>
+            <p class="project-links"><a href="https://github.com/mutingma123/LinearProgrammingonaPlatonicOctahedron">code</a></p>
+          </article>
+          <article class="project">
+            <p class="project-meta">Open-source software &middot; 2025</p>
+            <h3>SLM: multi-period allocation under uncertainty</h3>
+            <p>A two-stage stochastic mixed-integer program, built on a multiple knapsack formulation, that assigns and schedules tasks under uncertainty. It bounds with the linear relaxation and solves with Benders decomposition.</p>
+            <p class="project-links"><a href="https://github.com/mutingma123/SustainableLifeManagement">code</a><a href="https://doi.org/10.5281/zenodo.18039750">Zenodo</a><a href="https://dx.doi.org/10.2139/ssrn.5369435">preprint</a></p>
+          </article>
+        </section>
       </div>
     </main>
 
@@ -148,5 +218,6 @@
     </footer>
 
     <script src="/js/hero.js" defer></script>
+    <script src="/js/site.js" defer></script>
   </body>
 </html>

@@ -484,6 +484,78 @@ video {
   line-height: 1.5;
 }
 
+/* ---------- Projects ---------- */
+
+.project {
+  padding: 1.15rem 0 1.3rem;
+  border-bottom: 1px solid var(--ink-faint);
+}
+
+.sub-label + .project {
+  padding-top: 0.7rem;
+}
+
+.project h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.project h3 sup {
+  font-size: 0.6em;
+}
+
+.content-column .project-meta {
+  margin: 0 0 0.3rem;
+  color: var(--crimson);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.content-column .project p {
+  margin: 0.5rem 0 0;
+}
+
+.content-column .project .project-meta {
+  margin: 0 0 0.3rem;
+}
+
+.project-links a {
+  margin-right: 1rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.project-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 2rem;
+  align-items: center;
+}
+
+.project-figure {
+  display: block;
+  border: 1px solid var(--line);
+  background: #0d1326;
+  line-height: 0;
+  transition: border-color 180ms ease;
+}
+
+.project-figure:hover {
+  border-color: var(--crimson);
+}
+
+.project-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* Small uppercase label used for sub-headings inside a section */
 .sub-label {
   margin: 2.4rem 0 0.4rem !important;
@@ -550,6 +622,11 @@ h2 + .sub-label {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
+  .project-demo {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 1.5rem;
+  }
+
   .content-shell {
     grid-template-columns: 210px minmax(0, 1fr);
   }
@@ -664,6 +741,11 @@ h2 + .sub-label {
   .news-list li {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.1rem;
+  }
+
+  .project-demo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
   }
 
   .footer-inner {
