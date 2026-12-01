@@ -669,35 +669,93 @@ h2 + .sub-label {
 }
 
 .footer-visitors {
-  display: flex;
+  display: grid;
   width: min(calc(100% - 4rem), var(--page-width));
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 3rem;
+  gap: 2rem 4.5rem;
   margin: 0 auto;
-  padding: 2.75rem 0 2.5rem;
+  padding: 3.25rem 0 3rem;
   border-bottom: 1px solid var(--line);
 }
 
-.visitor-copy {
-  max-width: 30rem;
+.visitor-copy .sub-label {
+  margin: 0 0 0.9rem !important;
 }
 
-.visitor-copy .sub-label {
-  margin: 0 0 0.5rem !important;
+.visitor-summary {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+.visitor-top {
+  max-width: 21rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  border-top: 1px solid var(--ink-faint);
+  list-style: none;
+}
+
+.visitor-top:empty {
+  display: none;
+}
+
+.visitor-top li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid var(--ink-faint);
+  font-size: 0.92rem;
+}
+
+.visitor-top li span:last-child {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .visitor-copy .note {
+  max-width: 24rem;
   margin: 0;
 }
 
+/* The drawing keeps the map's own proportions at every width. */
 .visitor-map {
-  width: 340px;
-  max-width: 100%;
-  min-height: 167px;
-  flex: none;
-  border: 1px solid var(--line);
-  background: #2f5a78;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1000 / 437.4;
+  justify-self: end;
+}
+
+.visitor-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.vm-land {
+  fill: rgba(40, 42, 58, 0.17);
+  stroke: var(--paper);
+  stroke-linejoin: round;
+  stroke-width: 0.6;
+}
+
+.vm-halo {
+  fill: rgba(156, 47, 44, 0.2);
+  stroke: rgba(156, 47, 44, 0.55);
+  stroke-width: 1;
+  transition: fill 160ms ease;
+}
+
+.vm-core {
+  fill: var(--crimson);
+}
+
+.vm-dot:hover .vm-halo {
+  fill: rgba(156, 47, 44, 0.38);
 }
 
 .footer-inner {
@@ -773,9 +831,12 @@ h2 + .sub-label {
   }
 
   .footer-visitors {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 1.4rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2.5rem 0 2.25rem;
+  }
+
+  .visitor-map {
+    justify-self: start;
   }
 
   .nav-inner {
