@@ -1,7 +1,8 @@
 """Refresh data/visitors.json from GoatCounter.
 
-Writes country totals only: no pages, referrers, times, browsers or anything
-about a single visit ever leaves the private dashboard.
+Writes totals by country, and by state or province where GoatCounter records
+one: no pages, referrers, times, browsers or anything about a single visit
+ever leaves the private dashboard.
 
 Environment:
   GOATCOUNTER_SITE   the site code, as in https://CODE.goatcounter.com
@@ -59,7 +60,7 @@ def diagnose():
     print(f"site code length {len(SITE)}, token length {len(TOKEN)}")
     for path in ("me", "stats/total", "stats/locations", f"stats/total?{window}",
                  f"stats/locations?{window}", f"stats/locations?limit=100&offset=0&{window}",
-                 "stats/browsers", "paths"):
+                 f"stats/locations/US?{window}", "stats/browsers", "paths"):
         for with_type in (True, False):
             headers = {"Authorization": f"Bearer {TOKEN}", "User-Agent": "visitor-map-updater"}
             if with_type:
@@ -110,6 +111,29 @@ def main():
         offset += len(rows)
         time.sleep(0.5)
 
+    # States and provinces inside each country. GoatCounter gives these by name
+    # only, and only for the countries its "collect regions" setting covers.
+    for code, entry in countries.items():
+        regions = {}
+        offset = 0
+        while True:
+            time.sleep(0.4)
+            page = get(f"stats/locations/{code}", limit=100, offset=offset, **window)
+            rows = page.get("stats") or []
+            for row in rows:
+                name = (row.get("name") or "").strip()
+                count = int(row.get("count") or 0)
+                if name and name != "(unknown)" and count > 0:
+                    regions[name] = regions.get(name, 0) + count
+            if not page.get("more") or not rows:
+                break
+            offset += len(rows)
+        if regions:
+            entry["regions"] = [
+                {"name": name, "count": count}
+                for name, count in sorted(regions.items(), key=lambda item: (-item[1], item[0]))
+            ]
+
     time.sleep(0.5)
     total = int(get("stats/total", **window).get("total") or 0)
 
@@ -129,7 +153,8 @@ def main():
     with open(OUT, "w") as handle:
         json.dump(new, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
-    print(f"Wrote {total} visits from {len(ranked)} countries.")
+    places = sum(len(c.get("regions", [])) for c in ranked)
+    print(f"Wrote {total} visits from {len(ranked)} countries and {places} states or provinces.")
 
 
 if __name__ == "__main__":

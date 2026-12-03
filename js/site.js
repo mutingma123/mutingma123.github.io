@@ -25,12 +25,14 @@
   videos.forEach((video) => observer.observe(video));
 })();
 
-/* Visitor map. It shows country totals only, read from /data/visitors.json,
-   which a scheduled job refreshes from the site's private analytics.
-   /data/world.json holds the land outline and country positions, already
+/* Visitor map. It shows totals by country, and by state or province where the
+   analytics record one, read from /data/visitors.json, which a scheduled job
+   refreshes from the site's private analytics. /data/world.json holds the land
+   outline and the positions of countries, states and provinces, already
    projected (Equal Earth), so nothing here needs map mathematics. The land
-   outline is from Natural Earth (public domain) and the country positions
-   are from the mledoze/countries dataset (ODbL). */
+   outline and the states and provinces are from Natural Earth (public
+   domain); the country positions are from the mledoze/countries dataset
+   (ODbL). */
 (() => {
   const root = document.querySelector("[data-visitors]");
   if (!root) return;
@@ -54,25 +56,56 @@
     return date.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
   };
 
+  // Fold a state or province name the way /data/world.json keys them.
+  const fold = (name) => name.normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+  /* Turn the totals into places. A state or province is its own place, on
+     the map where its position is known and in the list either way. What is
+     left of a country's count stays with the country. */
+  const placesOf = (world, countries) => {
+    const places = [];
+    countries.forEach((country) => {
+      const known = (world.regions || {})[country.code] || {};
+      const centre = world.centroids[country.code];
+      let rest = country.count;
+      let unplaced = 0;
+      (country.regions || []).forEach((region) => {
+        if (!region || !region.name || !(region.count > 0)) return;
+        const count = Math.min(region.count, rest);
+        if (!count) return;
+        rest -= count;
+        const at = known[fold(region.name)];
+        if (!at) unplaced += count;
+        places.push({ label: `${region.name}, ${country.name}`, count, at: at || null });
+      });
+      if (rest > 0) places.push({ label: country.name, count: rest, at: centre });
+      // States with no known position are still drawn, at the country's centre.
+      if (unplaced > 0) places.push({ label: country.name, count: unplaced, at: centre, mapOnly: true });
+    });
+    return places.sort((a, b) => b.count - a.count);
+  };
+
   const render = (world, data) => {
     const countries = (data.countries || [])
       .filter((c) => c && c.count > 0 && world.centroids[c.code])
       .sort((a, b) => b.count - a.count);
+    const places = placesOf(world, countries);
 
     const svg = svgEl("svg", {
       viewBox: `0 0 ${world.width} ${world.height}`,
       role: "img",
-      "aria-label": "World map of visitors by country",
+      "aria-label": "World map of visitors by country and state",
     });
     svg.appendChild(svgEl("path", { class: "vm-land", d: world.land }));
 
-    // Largest first, so small countries stay on top and can be pointed at.
-    countries.forEach((country) => {
-      const [x, y] = world.centroids[country.code];
-      const radius = Math.min(26, 5 + 3 * Math.sqrt(country.count));
+    // Largest first, so small places stay on top and can be pointed at.
+    places.filter((place) => place.at).forEach((place) => {
+      const [x, y] = place.at;
+      const radius = Math.min(26, 5 + 3 * Math.sqrt(place.count));
       const group = svgEl("g", { class: "vm-dot" });
       const title = svgEl("title");
-      title.textContent = `${country.name}: ${plural(country.count, "visit", "visits")}`;
+      title.textContent = `${place.label}: ${plural(place.count, "visit", "visits")}`;
       group.appendChild(title);
       group.appendChild(svgEl("circle", { class: "vm-halo", cx: x, cy: y, r: radius }));
       group.appendChild(svgEl("circle", { class: "vm-core", cx: x, cy: y, r: 2.6 }));
@@ -93,12 +126,12 @@
       (since ? ` since ${since}.` : ".");
 
     topList.replaceChildren();
-    countries.slice(0, 5).forEach((country) => {
+    places.filter((place) => !place.mapOnly).slice(0, 6).forEach((place) => {
       const item = document.createElement("li");
       const name = document.createElement("span");
       const count = document.createElement("span");
-      name.textContent = country.name;
-      count.textContent = country.count.toLocaleString("en-US");
+      name.textContent = place.label;
+      count.textContent = place.count.toLocaleString("en-US");
       item.append(name, count);
       topList.appendChild(item);
     });
@@ -106,7 +139,7 @@
     if (data.updated && updated) {
       const day = new Date(data.updated);
       if (!Number.isNaN(day.getTime())) {
-        updated.textContent = ` Updated ${day.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}.`;
+        updated.textContent = ` Last change: ${day.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}.`;
       }
     }
   };

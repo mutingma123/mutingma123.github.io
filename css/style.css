@@ -691,7 +691,7 @@ h2 + .sub-label {
 }
 
 .visitor-top {
-  max-width: 21rem;
+  max-width: 25rem;
   margin: 0 0 1.1rem;
   padding: 0;
   border-top: 1px solid var(--ink-faint);

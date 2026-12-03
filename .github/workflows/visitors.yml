@@ -1,11 +1,13 @@
 name: Refresh visitor map
 
-# Once a day, copy country totals from GoatCounter into data/visitors.json.
-# Per-visit details never leave the private GoatCounter dashboard.
+# Every 30 minutes, copy totals by country and by state or province from
+# GoatCounter into data/visitors.json. Per-visit details never leave the private
+# GoatCounter dashboard. GitHub starts scheduled runs late when it is busy, and
+# now and then skips one, so the interval is a target and not a guarantee.
 
 on:
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       diagnose:
@@ -26,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Fetch country totals
+      - name: Fetch visitor totals
         env:
           GOATCOUNTER_SITE: donaldma
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
