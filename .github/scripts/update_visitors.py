@@ -29,17 +29,25 @@ def get(path, **params):
         "Content-Type": "application/json",
         "User-Agent": "visitor-map-updater",
     })
-    for attempt in range(4):
+    # GoatCounter has twice answered 404 "not found" to the first request made
+    # after the token had gone unused for a day, and 200 to the same request
+    # moments later. So a 404 is retried, like a rate limit or a server error.
+    attempts = 5
+    for attempt in range(attempts):
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 return json.load(response)
         except urllib.error.HTTPError as error:
-            if error.code == 429 and attempt < 3:
-                time.sleep(2 + attempt * 2)
+            if error.code in (404, 429, 500, 502, 503, 504) and attempt < attempts - 1:
+                time.sleep(2 + attempt * 3)
                 continue
             detail = error.read().decode("utf-8", "replace")[:300]
             sys.exit(f"GoatCounter answered {error.code} for {path}: {detail}")
-    sys.exit(f"GoatCounter kept rate-limiting {path}")
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt < attempts - 1:
+                time.sleep(2 + attempt * 3)
+                continue
+            sys.exit(f"Could not reach GoatCounter for {path}: {error}")
 
 
 def diagnose():
