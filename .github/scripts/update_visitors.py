@@ -94,11 +94,16 @@ def main():
         "start": f"{SINCE}T00:00:00Z",
         "end": now.replace(minute=0, second=0, microsecond=0).strftime("%Y-%m-%dT%H:00:00Z"),
     }
+    # GoatCounter files locations under UTC days, but turns the end of the range
+    # into a day in the account's own timezone. From 6 p.m. to midnight Central,
+    # that leaves out the current UTC day, so that evening's visits reached the
+    # total and not the map. Ending a day later always covers the current day.
+    location_window = {**window, "end": (now + datetime.timedelta(days=1)).strftime("%Y-%m-%dT%H:00:00Z")}
 
     countries = {}
     offset = 0
     while True:
-        page = get("stats/locations", limit=100, offset=offset, **window)
+        page = get("stats/locations", limit=100, offset=offset, **location_window)
         rows = page.get("stats") or []
         for row in rows:
             code = (row.get("id") or "").upper()
@@ -118,7 +123,7 @@ def main():
         offset = 0
         while True:
             time.sleep(0.4)
-            page = get(f"stats/locations/{code}", limit=100, offset=offset, **window)
+            page = get(f"stats/locations/{code}", limit=100, offset=offset, **location_window)
             rows = page.get("stats") or []
             for row in rows:
                 name = (row.get("name") or "").strip()
