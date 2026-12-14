@@ -62,7 +62,8 @@
 
   /* Turn the totals into places. A state or province is its own place, on
      the map where its position is known and in the list either way. What is
-     left of a country's count stays with the country. */
+     left of a country's count stays with the country, and says so when other
+     visits from that country do have a state. */
   const placesOf = (world, countries) => {
     const places = [];
     countries.forEach((country) => {
@@ -79,7 +80,9 @@
         if (!at) unplaced += count;
         places.push({ label: `${region.name}, ${country.name}`, count, at: at || null });
       });
-      if (rest > 0) places.push({ label: country.name, count: rest, at: centre });
+      const kind = country.code === "US" ? "state" : "region";
+      const label = rest < country.count ? `${country.name}, ${kind} not recorded` : country.name;
+      if (rest > 0) places.push({ label, count: rest, at: centre });
       // States with no known position are still drawn, at the country's centre.
       if (unplaced > 0) places.push({ label: country.name, count: unplaced, at: centre, mapOnly: true });
     });
@@ -91,6 +94,9 @@
       .filter((c) => c && c.count > 0 && world.centroids[c.code])
       .sort((a, b) => b.count - a.count);
     const places = placesOf(world, countries);
+    const located = countries.reduce((sum, c) => sum + c.count, 0);
+    const total = Math.max(data.total || 0, located);
+    if (total > located) places.push({ label: "Location not recorded", count: total - located, at: null });
 
     const svg = svgEl("svg", {
       viewBox: `0 0 ${world.width} ${world.height}`,
@@ -115,7 +121,6 @@
     mapBox.replaceChildren(svg);
 
     const since = data.since ? monthYear(data.since) : "";
-    const total = Math.max(data.total || 0, countries.reduce((sum, c) => sum + c.count, 0));
     if (!total) {
       summary.textContent = `Counting began in ${since || "December 2026"}. The map fills in as visits arrive.`;
       return;
