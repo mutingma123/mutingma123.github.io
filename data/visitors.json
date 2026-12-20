@@ -1,19 +1,23 @@
 {
-  "updated": "2026-12-20T00:44:28Z",
+  "updated": "2026-12-20T06:04:31Z",
   "since": "2026-12-01",
-  "total": 26,
+  "total": 30,
   "countries": [
     {
       "code": "US",
       "name": "United States",
-      "count": 26,
+      "count": 30,
       "regions": [
         {
           "name": "Alabama",
-          "count": 19
+          "count": 22
         },
         {
           "name": "Florida",
+          "count": 1
+        },
+        {
+          "name": "Georgia",
           "count": 1
         },
         {
