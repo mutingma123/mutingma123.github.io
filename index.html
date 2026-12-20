@@ -206,6 +206,12 @@
             <p>When AI agents hand work to one another, one early mistake can spread through everything built on it. This two-stage stochastic integer program assigns a language model and a human-review decision to each task in a workflow, under a spending budget and a review-hours budget, and uses the shape of the workflow to limit how far errors travel. The experiments follow errors across handoffs on synthetic workflows and on an evidence-synthesis workflow calibrated on traces from four open-weight language models.</p>
             <p class="project-links"><a href="https://github.com/mutingma123/agent-workflow-review-planning">code</a></p>
           </article>
+          <article class="project">
+            <p class="project-meta">Research study &middot; 2026 &middot; with Aparna Bhooshanan</p>
+            <h3>Detecting tweets from state-backed campaigns</h3>
+            <p>A detector of state-backed influence campaigns has to work on campaigns it has never seen. Across campaigns, the behavior of accounts carries the signal and hashtags do not. We tested detectors on 500 tweets from an Iranian campaign, half posted by state-backed accounts and half ordinary, drawn from <a href="https://doi.org/10.7910/DVN/NO3I34">Guo and Vosoughi&rsquo;s public dataset</a> of state-backed information operations on Twitter. A logistic regression trained on Russian and Bangladeshi campaigns and given account-level features reached an AUC of 0.775, where AUC is the chance that a random state-backed tweet scores above a random ordinary one. Aparna Bhooshanan&rsquo;s regression without these features reached 0.576, a regression trained on Iran itself reached 0.789, and a version with no hashtags at all reached 0.777.</p>
+            <p>Two open-weight language models, run locally with no API fees, reached an AUC of at most 0.656 from the same metadata; adding the tweet text raised their AUC by 0.07 to 0.12 on the Iranian tweets whose text survives. Before these comparisons we removed two fields found only among ordinary tweets, a missing account language and links stored as t.co short links, because they record how the data were collected and would have raised the regression&rsquo;s AUC by up to 0.13. The figures above use the Iranian tweets with a recorded account language.</p>
+          </article>
 
           <p class="sub-label">Optimization methods and demos</p>
           <article class="project project-demo">
