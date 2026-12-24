@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-24T10:51:19Z",
+  "updated": "2026-12-24T22:44:05Z",
   "since": "2026-12-01",
-  "total": 38,
+  "total": 40,
   "countries": [
     {
       "code": "US",
       "name": "United States",
-      "count": 38,
+      "count": 39,
       "regions": [
         {
           "name": "Alabama",
-          "count": 28
+          "count": 29
         },
         {
           "name": "Florida",
@@ -34,6 +34,17 @@
         },
         {
           "name": "Virginia",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "count": 1,
+      "regions": [
+        {
+          "name": "Istanbul",
           "count": 1
         }
       ]
