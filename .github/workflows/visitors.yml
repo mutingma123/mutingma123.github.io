@@ -1,9 +1,9 @@
 name: Refresh visitor map
 
-# Every 30 minutes, copy totals by country and by state or province from
-# GoatCounter into data/visitors.json. Per-visit details never leave the private
-# GoatCounter dashboard. GitHub starts scheduled runs late when it is busy, and
-# now and then skips one, so the interval is a target and not a guarantee.
+# Copy totals by country, state or province, and city from GoatCounter into
+# data/visitors.json. Per-visit details never leave the private GoatCounter
+# dashboard. The schedule asks for a run every 30 minutes, but GitHub skips most
+# of them: in December 2026 the runs came about seven hours apart.
 
 on:
   schedule:

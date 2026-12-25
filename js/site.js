@@ -25,8 +25,60 @@
   videos.forEach((video) => observer.observe(video));
 })();
 
-/* Visitor map. It shows totals by country, and by state or province where the
-   analytics record one, read from /data/visitors.json, which a scheduled job
+/* Estimated place of a visit. The analytics can tell the country of a visit and
+   usually the state, never the city. So the browser asks Free IP API for the
+   place its network address suggests, and records the names of the country, the
+   state and the city as one analytics event. Nothing is stored in the browser.
+   Whoever blocks the analytics, or sends the Global Privacy Control signal, is
+   not looked up. */
+(() => {
+  const clean = (name) => {
+    const text = String(name || "").replace(/[/\s]+/g, " ").trim();
+    return /^(-|unknown|n\/?a|not available)$/i.test(text) ? "" : text;
+  };
+
+  const record = () => {
+    const counter = window.goatcounter;
+    if (!counter || !counter.count || !counter.filter || counter.filter()) return;
+    if (navigator.globalPrivacyControl || navigator.webdriver) return;
+    fetch("https://free.freeipapi.com/api/v1/json", { credentials: "omit", referrerPolicy: "no-referrer" })
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
+      .then((place) => {
+        const code = clean(place.countryCode).toUpperCase();
+        const city = clean(place.cityName);
+        // City states such as Singapore can come without a state.
+        const region = clean(place.regionName) || city;
+        if (!/^[A-Z]{2}$/.test(code) || !region) return;
+        counter.count({
+          path: ["place", code, region, city].join("/"),
+          title: clean(place.countryName) || code,
+          referrer: "",
+          event: true,
+        });
+      })
+      .catch(() => {}); // Without an answer, the visit keeps the analytics' own location.
+  };
+
+  // Like the visit itself, this waits until the page is really on screen.
+  const whenVisible = () => {
+    if (document.visibilityState === "visible") {
+      record();
+      return;
+    }
+    document.addEventListener("visibilitychange", function wait() {
+      if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", wait);
+      record();
+    });
+  };
+
+  // The analytics script has loaded, or has been blocked, by the load event.
+  if (document.readyState === "complete") whenVisible();
+  else window.addEventListener("load", whenVisible);
+})();
+
+/* Visitor map. It shows totals by country, state or province, and city, as far
+   as they are known, read from /data/visitors.json, which a scheduled job
    refreshes from the site's private analytics. /data/world.json holds the land
    outline and the positions of countries, states and provinces, already
    projected (Equal Earth), so nothing here needs map mathematics. The land
@@ -92,11 +144,14 @@
   };
 
   /* Rows for the list. Every country is named, however few its visits: the
-     first ones get a row each, with their states or provinces underneath, and
-     any others share the last row. */
+     first ones get a row each, with their states or provinces underneath and
+     the known cities in brackets, and any others share the last row. */
   const COUNTRY_ROWS = 6;
   const rowsOf = (countries, unlocated) => {
-    const tally = (items) => items.map((item) => `${item.name} ${item.count.toLocaleString("en-US")}`).join(", ");
+    const tally = (items) => items.map((item) => {
+      const cities = item.cities && item.cities.length ? ` (${tally(item.cities)})` : "";
+      return `${item.name}\u00a0${item.count.toLocaleString("en-US")}${cities}`;
+    }).join(", ");
     const sum = (items) => items.reduce((all, item) => all + item.count, 0);
     const rows = countries.slice(0, COUNTRY_ROWS).map((country) => {
       const regions = (country.regions || []).filter((region) => region && region.name && region.count > 0);
@@ -105,7 +160,7 @@
       return { label: country.name, count: country.count, detail: tally(regions) };
     });
     const others = countries.slice(COUNTRY_ROWS);
-    if (others.length) rows.push({ label: "Other countries", count: sum(others), detail: tally(others) });
+    if (others.length) rows.push({ label: "Other countries", count: sum(others), detail: tally(others.map(({ name, count }) => ({ name, count }))) });
     if (unlocated > 0) rows.push({ label: "Location not recorded", count: unlocated, detail: "" });
     return rows;
   };

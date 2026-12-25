@@ -1,8 +1,13 @@
 """Refresh data/visitors.json from GoatCounter.
 
-Writes totals by country, and by state or province where GoatCounter records
-one: no pages, referrers, times, browsers or anything about a single visit
-ever leaves the private dashboard.
+Writes totals by country, state or province, and city: no pages, referrers,
+times, browsers or addresses ever leave the private dashboard.
+
+GoatCounter names the country and, for most visits, the state. js/site.js also
+asks Free IP API for an estimate of the visitor's place and records it in
+GoatCounter as an event named place/COUNTRY/STATE/CITY. GoatCounter locates that
+event exactly as it located the visit, so the events of the visits it could not
+place in a state can be told apart, and only those take the estimated state.
 
 Environment:
   GOATCOUNTER_SITE   the site code, as in https://CODE.goatcounter.com
@@ -11,8 +16,10 @@ Environment:
 import datetime
 import json
 import os
+import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -20,7 +27,9 @@ import urllib.request
 SITE = os.environ.get("GOATCOUNTER_SITE", "").strip()
 TOKEN = os.environ.get("GOATCOUNTER_TOKEN", "").strip()
 SINCE = "2026-12-01"
-OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "visitors.json")
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data")
+OUT = os.path.join(DATA, "visitors.json")
+PAUSE = 0.35  # GoatCounter allows four requests a second.
 
 
 def get(path, **params):
@@ -82,6 +91,135 @@ def diagnose():
             time.sleep(0.6)
 
 
+def rows(path, **params):
+    """All rows of a statistic that comes in pages, leaving out empty ones."""
+    found, offset = [], 0
+    while True:
+        time.sleep(PAUSE)
+        page = get(path, limit=100, offset=offset, **params)
+        batch = page.get("stats") or []
+        for row in batch:
+            name, count = (row.get("name") or "").strip(), int(row.get("count") or 0)
+            if count > 0:
+                found.append(((row.get("id") or "").upper(), "" if name == "(unknown)" else name, count))
+        if not page.get("more") or not batch:
+            return found
+        offset += len(batch)
+
+
+def is_name(text):
+    """Whether a text can be a place name. Anyone can send an event to
+    GoatCounter, so nothing else may reach the page."""
+    return 0 < len(text) <= 60 and all(c.isalpha() or unicodedata.combining(c) or c in " .,'’()-" for c in text)
+
+
+def paths():
+    """The ids of the site's pages, and the estimated places."""
+    pages, places, after = [], [], 0
+    while True:
+        time.sleep(PAUSE)
+        body = get("paths", limit=100, after=after)
+        batch = body.get("paths") or []
+        for item in batch:
+            if not item.get("event"):
+                pages.append(item["id"])
+                continue
+            parts = (item.get("path") or "").split("/")
+            if len(parts) not in (3, 4) or parts[0] != "place":
+                continue
+            code, region, city = (parts[1:] + [""])[:3]
+            if re.fullmatch("[A-Z]{2}", code) and is_name(region) and (not city or is_name(city)):
+                title = (item.get("title") or "").strip()
+                places.append({"id": item["id"], "code": code, "region": region, "city": city,
+                               "country": title if is_name(title) else code})
+        if not body.get("more") or not batch:
+            return pages, places
+        after = batch[-1]["id"]
+
+
+def fold(name):
+    """A name the way data/world.json keys it. js/site.js does the same."""
+    plain = "".join(c for c in unicodedata.normalize("NFD", name) if not unicodedata.combining(c))
+    return re.sub("[^a-z0-9]+", " ", plain.lower()).strip()
+
+
+def totals(window, location_window, positions):
+    """The number of visits, and their countries with states and cities."""
+    pages, places = paths()
+    if not pages:
+        return 0, []
+    # Events are not visits, so every total counts the pages only.
+    visits = {"include_paths": ",".join(str(number) for number in pages)}
+    total = int(get("stats/total", **window, **visits).get("total") or 0)
+
+    countries = {}
+    for code, name, count in rows("stats/locations", **location_window, **visits):
+        if len(code) == 2 and code.isalpha():
+            countries[code] = {"code": code, "name": name or code, "count": count, "regions": {}}
+    for code, entry in countries.items():
+        for _, name, count in rows(f"stats/locations/{code}", **location_window, **visits):
+            if name:
+                entry["regions"][name] = {"count": count, "cities": {}}
+
+    def region_of(entry, name):
+        """The country's own spelling of a state, if it already has that state."""
+        known = positions.get(entry["code"], {})
+        for other in entry["regions"]:
+            if fold(other) == fold(name) or (fold(name) in known and known[fold(name)] == known.get(fold(other))):
+                return other
+        return None
+
+    def add_city(region, city, count):
+        count = min(count, region["count"] - sum(region["cities"].values()))
+        if city and count > 0:
+            region["cities"][city] = region["cities"].get(city, 0) + count
+
+    def add_estimate(entry, place, count):
+        """Give visits without a state the estimated one."""
+        count = min(count, entry["count"] - sum(r["count"] for r in entry["regions"].values()))
+        if count > 0:
+            name = region_of(entry, place["region"]) or place["region"]
+            region = entry["regions"].setdefault(name, {"count": 0, "cities": {}})
+            region["count"] += count
+            add_city(region, place["city"], count)
+
+    for place in places:
+        event = {"include_paths": place["id"]}
+        entry = countries.get(place["code"])
+        if entry:
+            for _, name, count in rows(f"stats/locations/{place['code']}", **location_window, **event):
+                if not name:
+                    add_estimate(entry, place, count)
+                elif name in entry["regions"] and region_of(entry, place["region"]) == name:
+                    add_city(entry["regions"][name], place["city"], count)
+                # Otherwise the two sources name different states. The visit
+                # keeps GoatCounter's state and gets no city.
+        # Visits that GoatCounter could not place in any country.
+        lost = total - sum(c["count"] for c in countries.values())
+        if lost > 0:
+            for code, name, count in rows("stats/locations", **location_window, **event):
+                if not name and not re.fullmatch("[A-Z]{2}", code):
+                    count = min(count, lost)
+                    entry = countries.setdefault(place["code"], {
+                        "code": place["code"], "name": place["country"], "count": 0, "regions": {}})
+                    entry["count"] += count
+                    add_estimate(entry, place, count)
+
+    def ranked(items):
+        return sorted(items, key=lambda item: (-item["count"], item["name"]))
+
+    for entry in countries.values():
+        regions = []
+        for name, region in entry.pop("regions").items():
+            item = {"name": name, "count": region["count"]}
+            if region["cities"]:
+                item["cities"] = ranked([{"name": c, "count": n} for c, n in region["cities"].items()])
+            regions.append(item)
+        if regions:
+            entry["regions"] = ranked(regions)
+    return total, ranked(countries.values())
+
+
 def main():
     if os.environ.get("DIAGNOSE") == "true":
         return diagnose()
@@ -100,49 +238,9 @@ def main():
     # total and not the map. Ending a day later always covers the current day.
     location_window = {**window, "end": (now + datetime.timedelta(days=1)).strftime("%Y-%m-%dT%H:00:00Z")}
 
-    countries = {}
-    offset = 0
-    while True:
-        page = get("stats/locations", limit=100, offset=offset, **location_window)
-        rows = page.get("stats") or []
-        for row in rows:
-            code = (row.get("id") or "").upper()
-            count = int(row.get("count") or 0)
-            if len(code) == 2 and code.isalpha() and count > 0:
-                entry = countries.setdefault(code, {"code": code, "name": row.get("name") or code, "count": 0})
-                entry["count"] += count
-        if not page.get("more") or not rows:
-            break
-        offset += len(rows)
-        time.sleep(0.5)
-
-    # States and provinces inside each country. GoatCounter gives these by name
-    # only, and only for the countries its "collect regions" setting covers.
-    for code, entry in countries.items():
-        regions = {}
-        offset = 0
-        while True:
-            time.sleep(0.4)
-            page = get(f"stats/locations/{code}", limit=100, offset=offset, **location_window)
-            rows = page.get("stats") or []
-            for row in rows:
-                name = (row.get("name") or "").strip()
-                count = int(row.get("count") or 0)
-                if name and name != "(unknown)" and count > 0:
-                    regions[name] = regions.get(name, 0) + count
-            if not page.get("more") or not rows:
-                break
-            offset += len(rows)
-        if regions:
-            entry["regions"] = [
-                {"name": name, "count": count}
-                for name, count in sorted(regions.items(), key=lambda item: (-item[1], item[0]))
-            ]
-
-    time.sleep(0.5)
-    total = int(get("stats/total", **window).get("total") or 0)
-
-    ranked = sorted(countries.values(), key=lambda c: (-c["count"], c["name"]))
+    with open(os.path.join(DATA, "world.json")) as handle:
+        positions = json.load(handle).get("regions", {})
+    total, ranked = totals(window, location_window, positions)
     new = {"since": SINCE, "total": total, "countries": ranked}
 
     try:
@@ -158,8 +256,9 @@ def main():
     with open(OUT, "w") as handle:
         json.dump(new, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
-    places = sum(len(c.get("regions", [])) for c in ranked)
-    print(f"Wrote {total} visits from {len(ranked)} countries and {places} states or provinces.")
+    regions = [region for country in ranked for region in country.get("regions", [])]
+    cities = sum(len(region.get("cities", [])) for region in regions)
+    print(f"Wrote {total} visits from {len(ranked)} countries, {len(regions)} states or provinces and {cities} cities.")
 
 
 if __name__ == "__main__":
