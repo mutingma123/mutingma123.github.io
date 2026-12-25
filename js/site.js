@@ -60,10 +60,13 @@
   const fold = (name) => name.normalize("NFD").replace(/[̀-ͯ]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-  /* Turn the totals into places. A state or province is its own place, on
-     the map where its position is known and in the list either way. What is
-     left of a country's count stays with the country, and says so when other
-     visits from that country do have a state. */
+  // What to call the visits of a country that came without a state.
+  const noRegion = (country) => `${country.code === "US" ? "state" : "region"} not recorded`;
+
+  /* Turn the totals into dots for the map. A state or province has its own
+     dot where its position is known. What is left of a country's count stays
+     at the country's centre, and says so when other visits from that country
+     do have a state. */
   const placesOf = (world, countries) => {
     const places = [];
     countries.forEach((country) => {
@@ -77,26 +80,43 @@
         if (!count) return;
         rest -= count;
         const at = known[fold(region.name)];
-        if (!at) unplaced += count;
-        places.push({ label: `${region.name}, ${country.name}`, count, at: at || null });
+        if (at) places.push({ label: `${region.name}, ${country.name}`, count, at });
+        else unplaced += count;
       });
-      const kind = country.code === "US" ? "state" : "region";
-      const label = rest < country.count ? `${country.name}, ${kind} not recorded` : country.name;
+      const label = rest < country.count ? `${country.name}, ${noRegion(country)}` : country.name;
       if (rest > 0) places.push({ label, count: rest, at: centre });
       // States with no known position are still drawn, at the country's centre.
-      if (unplaced > 0) places.push({ label: country.name, count: unplaced, at: centre, mapOnly: true });
+      if (unplaced > 0) places.push({ label: country.name, count: unplaced, at: centre });
     });
     return places.sort((a, b) => b.count - a.count);
   };
 
+  /* Rows for the list. Every country is named, however few its visits: the
+     first ones get a row each, with their states or provinces underneath, and
+     any others share the last row. */
+  const COUNTRY_ROWS = 6;
+  const rowsOf = (countries, unlocated) => {
+    const tally = (items) => items.map((item) => `${item.name} ${item.count.toLocaleString("en-US")}`).join(", ");
+    const sum = (items) => items.reduce((all, item) => all + item.count, 0);
+    const rows = countries.slice(0, COUNTRY_ROWS).map((country) => {
+      const regions = (country.regions || []).filter((region) => region && region.name && region.count > 0);
+      const rest = country.count - sum(regions);
+      if (regions.length && rest > 0) regions.push({ name: noRegion(country), count: rest });
+      return { label: country.name, count: country.count, detail: tally(regions) };
+    });
+    const others = countries.slice(COUNTRY_ROWS);
+    if (others.length) rows.push({ label: "Other countries", count: sum(others), detail: tally(others) });
+    if (unlocated > 0) rows.push({ label: "Location not recorded", count: unlocated, detail: "" });
+    return rows;
+  };
+
   const render = (world, data) => {
     const countries = (data.countries || [])
-      .filter((c) => c && c.count > 0 && world.centroids[c.code])
+      .filter((c) => c && c.count > 0)
       .sort((a, b) => b.count - a.count);
     const places = placesOf(world, countries);
     const located = countries.reduce((sum, c) => sum + c.count, 0);
     const total = Math.max(data.total || 0, located);
-    if (total > located) places.push({ label: "Location not recorded", count: total - located, at: null });
 
     const svg = svgEl("svg", {
       viewBox: `0 0 ${world.width} ${world.height}`,
@@ -131,13 +151,20 @@
       (since ? ` since ${since}.` : ".");
 
     topList.replaceChildren();
-    places.filter((place) => !place.mapOnly).slice(0, 6).forEach((place) => {
+    rowsOf(countries, total - located).forEach((row) => {
       const item = document.createElement("li");
       const name = document.createElement("span");
       const count = document.createElement("span");
-      name.textContent = place.label;
-      count.textContent = place.count.toLocaleString("en-US");
+      name.textContent = row.label;
+      count.className = "visitor-count";
+      count.textContent = row.count.toLocaleString("en-US");
       item.append(name, count);
+      if (row.detail) {
+        const detail = document.createElement("span");
+        detail.className = "visitor-detail";
+        detail.textContent = row.detail;
+        item.append(detail);
+      }
       topList.appendChild(item);
     });
 

@@ -703,17 +703,24 @@ h2 + .sub-label {
 }
 
 .visitor-top li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 1rem;
   padding: 0.42rem 0;
   border-bottom: 1px solid var(--ink-faint);
   font-size: 0.92rem;
 }
 
-.visitor-top li span:last-child {
+.visitor-count {
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
+}
+
+.visitor-detail {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .visitor-copy .note {
