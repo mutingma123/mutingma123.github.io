@@ -25,9 +25,8 @@
         </a>
         <div class="nav-links">
           <a href="#biography">About</a>
-          <a href="#news">News</a>
-          <a href="#publications">Publications</a>
           <a href="#projects">Projects</a>
+          <a href="#publications">Publications</a>
         </div>
       </div>
     </nav>
@@ -84,31 +83,182 @@
           <p>I welcome comments, suggestions, and collaboration. Please <a href="mailto:muting.ma@outlook.com">reach out</a> if you would like to discuss a research question or a possible partnership.</p>
         </section>
 
-        <section aria-labelledby="news">
-          <h2 id="news">News</h2>
-          <!-- progress:start 2026-12-25 -->
-          <p class="sub-label">Current projects &nbsp;&middot;&nbsp; updated December 25, 2026</p>
-          <ul class="news-list">
-            <li><time datetime="2026-12">December 2026</time><span><strong>Specialist care for rural referrals.</strong> Finished computer experiments that test a weekly planning method for protecting appointment times against a simpler rule, and revised the full paper.</span></li>
-            <li><time datetime="2026-12">December 2026</time><span><strong>Who pays for public charging when future use is uncertain.</strong> Built a model, ran the main comparison on a test set of local councils, and drafted a paper while adding newly found studies.</span></li>
-            <li><time datetime="2026-12">December 2026</time><span><strong>Joint bids for public electric vehicle charging funds.</strong> Finished proofs and computer experiments on how the minimums set for individual partners affect a group's bid, and drafted a full paper with an online supplement.</span></li>
-            <li><time datetime="2026-12">December 2026</time><span><strong>Stochastic programming for public charging investment.</strong> Drafted a literature review of planning methods that account for an uncertain future, then narrowed its focus and read more studies on where and when to invest.</span></li>
-            <li><time datetime="2026-12">December 2026</time><span><strong>Court monitoring for impaired driving.</strong> Finished screening and assessing past studies for a literature review, and rewrote the full paper around case outcomes that can be verified.</span></li>
-            <li><time datetime="2026-12">December 2026</time><span><strong>Model assignment and human review in AI-agent workflows.</strong> Finished new experiments on simulated tasks and recorded agent runs, and revised the full paper to ask how the way steps connect should shape planning.</span></li>
-            <li><time datetime="2026-11">November 2026</time><span><strong>Finding the best option with the least effort.</strong> Revised the full paper with formal proofs, an updated literature review, and a new experiment on choosing among AI language models, and submitted it.</span></li>
+        <section aria-labelledby="projects">
+          <h2 id="projects">Projects</h2>
+          <!-- progress:start 2026-12-26 -->
+          <!-- The homepage bot writes this list. Changes made here by hand are overwritten. -->
+          <p class="sub-label">Newest first &nbsp;&middot;&nbsp; updated December 26, 2026</p>
+          <ul class="work-list">
+            <li>
+              <time datetime="2026-12-26">December 2026</time>
+              <div class="work">
+                <p class="project-meta">Traffic safety</p>
+                <h3>Test design for automatic emergency braking</h3>
+                <p>Studies which failed runs a federal braking test can forgive, using 861 published test runs, exact calculations, and simulated fleets. A public comment to the National Highway Traffic Safety Administration summarizes the recommendation.</p>
+                <p class="project-links"><a href="https://github.com/mutingma123/BrakingTestRules">code and data</a><a href="https://www.regulations.gov/docket/NHTSA-2026-2476">docket</a></p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-25">December 2026</time>
+              <div class="work">
+                <h3>Who pays for public charging when future use is uncertain</h3>
+                <p class="work-latest">Built a model, ran the main comparison on a test set of local councils, and drafted a paper while adding newly found studies.</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-24">December 2026</time>
+              <div class="work">
+                <h3>Joint bids for public electric vehicle charging funds</h3>
+                <p class="work-latest">Finished proofs and computer experiments on how the minimums set for individual partners affect a group's bid, and drafted a full paper with an online supplement.</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-24">December 2026</time>
+              <div class="work">
+                <p class="project-meta">Research study and benchmark task</p>
+                <h3>Specialist care for rural referrals</h3>
+                <p>Plans the weekly triage calls, capacity contracts, and follow-up reservations of a rural referral hub under disruption. The benchmark task <em>Rural referral continuity</em> asks an AI agent to write that planner. Its proposal was approved in November 2026, and in December a domain reviewer placed the redesigned task in the Lite set of Terminal-Bench-Science, which holds sound tasks that current AI agents already solve.</p>
+                <p class="work-latest"><strong>Latest:</strong> Finished computer experiments that test a weekly planning method for protecting appointment times against a simpler rule, and revised the full paper.</p>
+                <details class="more">
+                  <summary>More</summary>
+                  <p>A referral hub that serves rural clinics decides each week whom to phone for triage, which extra capacity to contract, and how to reserve follow-up visits, all before it knows whether a storm or a staff absence will disrupt the week. The task asks an AI agent to write the hub&rsquo;s planner and scores that planner exactly on weeks the agent never sees, using synthetic data. It grew out of my work on rural referral coordination in Alabama and a conversation with a specialist who receives rural referrals. An earlier version was a two-stage stochastic integer program for capacity contracts and referral bookings.</p>
+                  <p>Terminal-Bench-Science is a benchmark of research workflows for AI agents. The task proposal was approved in November 2026. Frontier AI agents passed all four trials of the redesigned task, so in December 2026 a domain reviewer placed it in the benchmark&rsquo;s Lite set, which holds tasks that are technically sound but too easy for current agents. Lite tasks are parked outside the main benchmark.</p>
+                </details>
+                <p class="project-links"><a href="https://github.com/harbor-framework/terminal-bench-science/pull/3034">pull request</a><a href="https://github.com/harbor-framework/terminal-bench-science/discussions/2980">task proposal</a><a href="https://www.terminal-bench-science.ai">benchmark</a></p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-24">December 2026</time>
+              <div class="work">
+                <h3>Stochastic programming for public charging investment</h3>
+                <p class="work-latest">Drafted a literature review of planning methods that account for an uncertain future, then narrowed its focus and read more studies on where and when to invest.</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-16">December 2026</time>
+              <div class="work">
+                <p class="project-meta">Evidence review &middot; with Beichen Yang and Jiaqi Gong</p>
+                <h3>Court monitoring for impaired driving</h3>
+                <p>A scoping review, in preparation, with a scripted and logged search and screening record: 3,167 unique records, 93 full texts assessed, and 81 reports included.</p>
+                <p class="work-latest"><strong>Latest:</strong> Finished screening and assessing past studies for a literature review, and rewrote the full paper around case outcomes that can be verified.</p>
+                <details class="more">
+                  <summary>More</summary>
+                  <p>A scoping review, in preparation, of court monitoring as a countermeasure against impaired driving and of the tasks where AI could assist human monitors. Every search, deduplication step, and screening decision is scripted and logged. Searches of six databases and indexes through October 4, 2026, citation searching, and hand searching gave 3,167 unique records. Bibliographic rules removed 2,426 of them, such as records from outside the United States and preprints; after screening the other 741 on title and abstract and assessing 93 full texts, the review includes 81 reports. In the two evaluations that counted dismissals, fewer monitored cases were dismissed or dropped: 6.1% against 11.4% in Maine, where volunteers chose which cases to watch, and in Douglas County, Nebraska, the share of male drivers&rsquo; cases dropped before trial fell from 10.4% to 4.7%, against 6.7% to 5.3% in a comparison county. No included study tested AI or other software on impaired-driving case files.</p>
+                </details>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-14">December 2026</time>
+              <div class="work">
+                <p class="project-meta">Research code &middot; with Jiaqi Gong</p>
+                <h3>Model assignment and human review in AI-agent workflows</h3>
+                <p>A two-stage stochastic integer program that assigns a language model and a human-review decision to each task, to limit how far errors travel across handoffs. The code was released in November 2026.</p>
+                <p class="work-latest"><strong>Latest:</strong> Finished new experiments on simulated tasks and recorded agent runs, and revised the full paper to ask how the way steps connect should shape planning.</p>
+                <details class="more">
+                  <summary>More</summary>
+                  <p>When AI agents hand work to one another, one early mistake can spread through everything built on it. This two-stage stochastic integer program assigns a language model and a human-review decision to each task in a workflow, under a spending budget and a review-hours budget, and uses the shape of the workflow to limit how far errors travel. The experiments follow errors across handoffs on synthetic workflows and on an evidence-synthesis workflow calibrated on traces from four open-weight language models.</p>
+                </details>
+                <p class="project-links"><a href="https://github.com/mutingma123/agent-workflow-review-planning">code</a></p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-09">December 2026</time>
+              <div class="work">
+                <p class="project-meta">Research study &middot; with Aparna Bhooshanan</p>
+                <h3>Detecting tweets from state-backed campaigns</h3>
+                <p>On an Iranian campaign absent from training, a logistic regression trained on Russian and Bangladeshi campaigns ranked state-backed above ordinary tweets with an AUC of 0.775 when given account-level features, against 0.576 without them (AUC is the chance that a random state-backed tweet scores above a random ordinary one). Open-weight language models reached at most 0.656 from the same metadata.</p>
+                <details class="more">
+                  <summary>More</summary>
+                  <p>A detector of state-backed influence campaigns has to work on campaigns it has never seen. Across campaigns, the behavior of accounts carries the signal and hashtags do not. We tested detectors on 500 tweets from an Iranian campaign, half posted by state-backed accounts and half ordinary, drawn from <a href="https://doi.org/10.7910/DVN/NO3I34">Guo and Vosoughi&rsquo;s public dataset</a> of state-backed information operations on Twitter. A logistic regression trained on Russian and Bangladeshi campaigns and given account-level features reached an AUC of 0.775, where AUC is the chance that a random state-backed tweet scores above a random ordinary one. Aparna Bhooshanan&rsquo;s regression without these features reached 0.576, a regression trained on Iran itself reached 0.789, and a version with no hashtags at all reached 0.777.</p>
+                  <p>Two open-weight language models, run locally with no API fees, reached an AUC of at most 0.656 from the same metadata; adding the tweet text raised their AUC by 0.07 to 0.12 on the Iranian tweets whose text survives. Before these comparisons we removed two fields found only among ordinary tweets, a missing account language and links stored as t.co short links, because they record how the data were collected and would have raised the regression&rsquo;s AUC by up to 0.13. The figures above use the Iranian tweets with a recorded account language.</p>
+                </details>
+                <p class="project-links"><a href="https://doi.org/10.7910/DVN/NO3I34">data</a></p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-11">November 2026</time>
+              <div class="work">
+                <p class="project-meta">Tutorial</p>
+                <h3>Clinic service and business model tutorial</h3>
+                <p>Tutorial 4, <em>Clinic Service and Business Model Development</em>, prepared for the IRHR&ndash;ALAAI Rural Health Transformation Challenge.</p>
+                <p class="project-links"><a href="https://byang12.github.io/rural-health-challenge/tutorials/tutorial-4.html">tutorial</a></p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-11-12">November 2026</time>
+              <div class="work">
+                <p class="project-meta">Research study &middot; with Jiaqi Gong</p>
+                <h3>Finding the best option with the least effort</h3>
+                <p>How little effort it takes to pick the best of several options with a guaranteed error rate.</p>
+                <p class="work-latest"><strong>Latest:</strong> Revised the full paper with formal proofs, an updated literature review, and a new experiment on choosing among AI language models, and submitted it.</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-10-13">October 2026</time>
+              <div class="work">
+                <p class="project-meta">Open-source software</p>
+                <h3>TRADE: intersection scheduling priced by delay and collision cost</h3>
+                <p>A Python and Gurobi tool that schedules connected and automated vehicles through a reservation-based intersection, validates the trajectories, and prices delay and expected collision cost against first-come-first-served, actuated-signal, and all-way-stop control. Version 0.1.0 was released in October 2026.</p>
+                <details class="more">
+                  <summary>More</summary>
+                  <p>TRADE schedules connected and automated vehicles through a signal-free, reservation-based intersection in two stages. A mixed-integer program orders the conflict-cell events, and a linear program turns each schedule into smooth vehicle trajectories, which are then validated. Every schedule is priced by its delay and its expected collision cost at U.S. Department of Transportation benefit-cost values and compared with first-come-first-served, actuated-signal, and all-way-stop control. The collision figures are model outputs under an assumed arrival error, not measured crash frequencies.</p>
+                </details>
+                <p class="project-links"><a href="https://github.com/mutingma123/TRADE">code</a><a href="https://doi.org/10.5281/zenodo.23347048">Zenodo</a></p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-06">June 2026</time>
+              <div class="work">
+                <p class="project-meta">Paper and companion code &middot; ITOR 2026</p>
+                <h3>DP<sup>2</sup>: dynamic programming with dominance pruning</h3>
+                <p>A Python framework for scheduling connected and autonomous vehicles at a reservation-based intersection. It compares dynamic programming with dominance pruning against the prior dynamic program and against Gurobi.</p>
+                <p class="project-links"><a href="https://github.com/mutingma123/ITOR_DP2">code</a><a href="https://doi.org/10.1111/itor.70223">paper</a></p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-06">June 2026</time>
+              <div class="work">
+                <p class="project-meta">Prototype demo</p>
+                <h3>The simplex method on a polytope in &#8477;<sup>3</sup></h3>
+                <p>An interactive prototype that steps through the simplex method on a linear program in three variables. Each pivot shows the entering variable, the ratio test, and the move to the next vertex of the polytope, next to a 3D view that can be rotated.</p>
+                <a class="project-figure" href="/simplex3d/" aria-label="Open the interactive 3D simplex demo"><video src="/simplex3d/simplex-polytope-3d.mp4" width="968" height="726" autoplay muted loop playsinline preload="metadata" data-autoplay></video></a>
+                <p class="project-links"><a href="https://mutingma123.github.io/simplex3d/">demo</a></p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2025-12">December 2025</time>
+              <div class="work">
+                <p class="project-meta">Notebooks</p>
+                <h3>Linear programming on a Platonic octahedron</h3>
+                <p>Three Jupyter notebooks that connect primal-dual theory, the simplex tableau, and 3D geometry on the octahedron, solved with Gurobi.</p>
+                <p class="project-links"><a href="https://github.com/mutingma123/LinearProgrammingonaPlatonicOctahedron">code</a></p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2025-06">June 2025</time>
+              <div class="work">
+                <p class="project-meta">Paper and companion code &middot; Pattern Recognition 2025</p>
+                <h3>C2SLM: sparse learning for electric vehicle demand</h3>
+                <p>An R implementation of the correlation-based clustering-assisted sparse learning model. It selects features on panel data and forecasts electric vehicle market demand, and it grew out of the Alabama Mobility and Power Center project.</p>
+                <p class="project-links"><a href="https://github.com/mutingma123/C2SLM">code</a><a href="https://doi.org/10.1016/j.patcog.2025.111984">paper</a></p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2022">2022</time>
+              <div class="work">
+                <p class="project-meta">Agency research &middot; NCHRP IDEA Project 217 &middot; 2019&ndash;2022 &middot; with Zhixia Li</p>
+                <h3>IPSV: radar-based intersection safety monitoring</h3>
+                <p>Fuses four 24 GHz Doppler radars, detects conflicts by time to collision, and was field-tested at three Louisville intersections against video (4.8% time-to-collision error, 80% true-positive and 100% true-negative rates).</p>
+                <details class="more">
+                  <summary>More</summary>
+                  <p>IPSV finds traffic conflicts at an intersection before they become crash records. It fuses the trajectories from four 24 GHz Doppler radar sensors, detects rear-end, crossing, and pedestrian conflicts by time to collision, and maps where they concentrate. It was field-tested at two signalized intersections and one stop-controlled intersection in Louisville, Kentucky, and checked by hand against video: an average error of 4.8% in time to collision on the four crossing conflicts examined, an 80% true-positive rate, and a 100% true-negative rate.</p>
+                  <p>The validation also showed where radar misleads. Lane changes and positioning error accounted for 23% of a sample of 534 apparent rear-end events, and windy conditions added positioning error. The second stage of the project added corrections for these, along with a data collection manual and tutorial videos for agencies that deploy the system.</p>
+                </details>
+                <p class="project-links"><a href="https://onlinepubs.trb.org/onlinepubs/IDEA/FinalReports/Highway/NCHRP217.pdf">report</a><a href="https://www.trb.org/Main/Blurbs/182844.aspx">TRB page</a></p>
+              </div>
+            </li>
           </ul>
-          <p class="sub-label">Milestones</p>
           <!-- progress:end -->
-          <ul class="news-list">
-            <li><time datetime="2026-12">December 2026</time><span>Redesigned <a href="https://github.com/harbor-framework/terminal-bench-science/pull/3034">rural referral continuity</a> for <a href="https://www.terminal-bench-science.ai">Terminal-Bench-Science</a>: an AI agent now writes a weekly planner for triage calls, capacity contracts, and follow-up reservations, and the planner is scored exactly on weeks it has not seen. A domain reviewer placed the redesigned task in the benchmark&rsquo;s Lite set, which holds sound tasks that current AI agents already solve.</span></li>
-            <li><time datetime="2026-11">November 2026</time><span>Submitted rural referral continuity to Terminal-Bench-Science after its <a href="https://github.com/harbor-framework/terminal-bench-science/discussions/2980">proposal</a> was approved.</span></li>
-            <li><time datetime="2026-11">November 2026</time><span>Resubmitted the revised manuscript &ldquo;Equal effort wastes time: the minimum expected time to find the best option,&rdquo; joint work with Jiaqi Gong, to <em>Stochastic Models</em>.</span></li>
-            <li><time datetime="2026-11">November 2026</time><span>Prepared Tutorial 4, <a href="https://byang12.github.io/rural-health-challenge/tutorials/tutorial-4.html">Clinic Service and Business Model Development</a>, for the IRHR&ndash;ALAAI Rural Health Transformation Challenge.</span></li>
-            <li><time datetime="2026-11">November 2026</time><span>Released the <a href="https://github.com/mutingma123/agent-workflow-review-planning">research code</a> for topology-aware model assignment and human oversight in AI-agent workflows, joint work with Jiaqi Gong.</span></li>
-            <li><time datetime="2026-10">October 2026</time><span>Released <a href="https://doi.org/10.5281/zenodo.23347048">TRADE v0.1.0</a>, an open-source scheduler for conflict-cell events at intersections with trajectory validation and delay and collision-cost evaluation.</span></li>
-            <li><time datetime="2026-06">June 2026</time><span>&ldquo;<a href="https://doi.org/10.1111/itor.70223">Reservation-based intersection scheduling using dynamic programming with dominance pruning</a>&rdquo; is published in <em>International Transactions in Operational Research</em>.</span></li>
-            <li><time datetime="2026-06">June 2026</time><span>Published an <a href="/simplex3d/">interactive 3D demo</a> of the simplex method climbing the vertices of a polytope.</span></li>
-          </ul>
         </section>
 
         <section aria-labelledby="publications">
@@ -173,82 +323,6 @@
             <li>A manuscript on setting each member&rsquo;s minimum contribution when a consortium of automakers bids for public electric vehicle charging funds. In preparation.</li>
             <li>A manuscript on planning specialist capacity at a rural referral hub under disruption. In preparation.</li>
           </ul>
-        </section>
-
-        <section aria-labelledby="projects">
-          <h2 id="projects">Projects</h2>
-
-          <p class="sub-label">Traffic safety and mobility systems</p>
-          <article class="project">
-            <p class="project-meta">Agency research &middot; NCHRP IDEA Project 217 &middot; 2019&ndash;2022 &middot; with Zhixia Li</p>
-            <h3>IPSV: radar-based intersection safety monitoring</h3>
-            <p>IPSV finds traffic conflicts at an intersection before they become crash records. It fuses the trajectories from four 24 GHz Doppler radar sensors, detects rear-end, crossing, and pedestrian conflicts by time to collision, and maps where they concentrate. It was field-tested at two signalized intersections and one stop-controlled intersection in Louisville, Kentucky, and checked by hand against video: an average error of 4.8% in time to collision on the four crossing conflicts examined, an 80% true-positive rate, and a 100% true-negative rate.</p>
-            <p>The validation also showed where radar misleads. Lane changes and positioning error accounted for 23% of a sample of 534 apparent rear-end events, and windy conditions added positioning error. The second stage of the project added corrections for these, along with a data collection manual and tutorial videos for agencies that deploy the system.</p>
-            <p class="project-links"><a href="https://onlinepubs.trb.org/onlinepubs/IDEA/FinalReports/Highway/NCHRP217.pdf">report</a><a href="https://www.trb.org/Main/Blurbs/182844.aspx">TRB page</a></p>
-          </article>
-          <article class="project">
-            <p class="project-meta">Open-source software &middot; 2026</p>
-            <h3>TRADE</h3>
-            <p>TRADE schedules connected and automated vehicles through a signal-free, reservation-based intersection in two stages. A mixed-integer program orders the conflict-cell events, and a linear program turns each schedule into smooth vehicle trajectories, which are then validated. Every schedule is priced by its delay and its expected collision cost at U.S. Department of Transportation benefit-cost values and compared with first-come-first-served, actuated-signal, and all-way-stop control. The collision figures are model outputs under an assumed arrival error, not measured crash frequencies.</p>
-            <p class="project-links"><a href="https://github.com/mutingma123/TRADE">code</a><a href="https://doi.org/10.5281/zenodo.23347048">Zenodo</a></p>
-          </article>
-          <article class="project">
-            <p class="project-meta">Evidence review &middot; 2026 &middot; with Beichen Yang and Jiaqi Gong</p>
-            <h3>Court monitoring for impaired driving</h3>
-            <p>A scoping review, in preparation, of court monitoring as a countermeasure against impaired driving and of the tasks where AI could assist human monitors. Every search, deduplication step, and screening decision is scripted and logged. Searches of six databases and indexes through October 4, 2026, citation searching, and hand searching gave 3,167 unique records. Bibliographic rules removed 2,426 of them, such as records from outside the United States and preprints; after screening the other 741 on title and abstract and assessing 93 full texts, the review includes 81 reports. In the two evaluations that counted dismissals, fewer monitored cases were dismissed or dropped: 6.1% against 11.4% in Maine, where volunteers chose which cases to watch, and in Douglas County, Nebraska, the share of male drivers&rsquo; cases dropped before trial fell from 10.4% to 4.7%, against 6.7% to 5.3% in a comparison county. No included study tested AI or other software on impaired-driving case files.</p>
-          </article>
-          <article class="project">
-            <p class="project-meta">Companion code &middot; ITOR 2026</p>
-            <h3>DP<sup>2</sup>: dynamic programming with dominance pruning</h3>
-            <p>A Python framework for scheduling connected and autonomous vehicles at a reservation-based intersection. It compares dynamic programming with dominance pruning against the prior dynamic program and against Gurobi.</p>
-            <p class="project-links"><a href="https://github.com/mutingma123/ITOR_DP2">code</a><a href="https://doi.org/10.1111/itor.70223">paper</a></p>
-          </article>
-          <article class="project">
-            <p class="project-meta">Companion code &middot; Pattern Recognition 2025</p>
-            <h3>C2SLM: sparse learning for electric vehicle demand</h3>
-            <p>An R implementation of the correlation-based clustering-assisted sparse learning model. It selects features on panel data and forecasts electric vehicle market demand, and it grew out of the Alabama Mobility and Power Center project.</p>
-            <p class="project-links"><a href="https://github.com/mutingma123/C2SLM">code</a><a href="https://doi.org/10.1016/j.patcog.2025.111984">paper</a></p>
-          </article>
-
-          <p class="sub-label">AI systems and benchmarks</p>
-          <article class="project">
-            <p class="project-meta">Benchmark task &middot; 2026</p>
-            <h3>Rural referral continuity</h3>
-            <p>A referral hub that serves rural clinics decides each week whom to phone for triage, which extra capacity to contract, and how to reserve follow-up visits, all before it knows whether a storm or a staff absence will disrupt the week. The task asks an AI agent to write the hub&rsquo;s planner and scores that planner exactly on weeks the agent never sees, using synthetic data. It grew out of my work on rural referral coordination in Alabama and a conversation with a specialist who receives rural referrals. An earlier version was a two-stage stochastic integer program for capacity contracts and referral bookings.</p>
-            <p>Terminal-Bench-Science is a benchmark of research workflows for AI agents. The task proposal was approved in November 2026. Frontier AI agents passed all four trials of the redesigned task, so in December 2026 a domain reviewer placed it in the benchmark&rsquo;s Lite set, which holds tasks that are technically sound but too easy for current agents. Lite tasks are parked outside the main benchmark.</p>
-            <p class="project-links"><a href="https://github.com/harbor-framework/terminal-bench-science/pull/3034">pull request</a><a href="https://github.com/harbor-framework/terminal-bench-science/discussions/2980">task proposal</a><a href="https://www.terminal-bench-science.ai">benchmark</a></p>
-          </article>
-          <article class="project">
-            <p class="project-meta">Research code &middot; 2026 &middot; with Jiaqi Gong</p>
-            <h3>Model assignment and human review in AI-agent workflows</h3>
-            <p>When AI agents hand work to one another, one early mistake can spread through everything built on it. This two-stage stochastic integer program assigns a language model and a human-review decision to each task in a workflow, under a spending budget and a review-hours budget, and uses the shape of the workflow to limit how far errors travel. The experiments follow errors across handoffs on synthetic workflows and on an evidence-synthesis workflow calibrated on traces from four open-weight language models.</p>
-            <p class="project-links"><a href="https://github.com/mutingma123/agent-workflow-review-planning">code</a></p>
-          </article>
-          <article class="project">
-            <p class="project-meta">Research study &middot; 2026 &middot; with Aparna Bhooshanan</p>
-            <h3>Detecting tweets from state-backed campaigns</h3>
-            <p>A detector of state-backed influence campaigns has to work on campaigns it has never seen. Across campaigns, the behavior of accounts carries the signal and hashtags do not. We tested detectors on 500 tweets from an Iranian campaign, half posted by state-backed accounts and half ordinary, drawn from <a href="https://doi.org/10.7910/DVN/NO3I34">Guo and Vosoughi&rsquo;s public dataset</a> of state-backed information operations on Twitter. A logistic regression trained on Russian and Bangladeshi campaigns and given account-level features reached an AUC of 0.775, where AUC is the chance that a random state-backed tweet scores above a random ordinary one. Aparna Bhooshanan&rsquo;s regression without these features reached 0.576, a regression trained on Iran itself reached 0.789, and a version with no hashtags at all reached 0.777.</p>
-            <p>Two open-weight language models, run locally with no API fees, reached an AUC of at most 0.656 from the same metadata; adding the tweet text raised their AUC by 0.07 to 0.12 on the Iranian tweets whose text survives. Before these comparisons we removed two fields found only among ordinary tweets, a missing account language and links stored as t.co short links, because they record how the data were collected and would have raised the regression&rsquo;s AUC by up to 0.13. The figures above use the Iranian tweets with a recorded account language.</p>
-          </article>
-
-          <p class="sub-label">Optimization methods and demos</p>
-          <article class="project project-demo">
-            <div>
-              <p class="project-meta">Prototype demo &middot; 2026</p>
-              <h3>The simplex method on a polytope in &#8477;<sup>3</sup></h3>
-              <p>An interactive prototype that steps through the simplex method on a linear program in three variables. Each pivot shows the entering variable, the ratio test, and the move to the next vertex of the polytope, next to a 3D view that can be rotated.</p>
-              <p class="project-links"><a href="/simplex3d/">open the demo</a></p>
-            </div>
-            <a class="project-figure" href="/simplex3d/" aria-label="Open the interactive 3D simplex demo">
-              <video src="/simplex3d/simplex-polytope-3d.mp4" width="968" height="726" autoplay muted loop playsinline preload="metadata" data-autoplay></video>
-            </a>
-          </article>
-          <article class="project">
-            <p class="project-meta">Notebooks &middot; 2025</p>
-            <h3>Linear programming on a Platonic octahedron</h3>
-            <p>Three Jupyter notebooks that connect primal-dual theory, the simplex tableau, and 3D geometry on the octahedron, solved with Gurobi.</p>
-            <p class="project-links"><a href="https://github.com/mutingma123/LinearProgrammingonaPlatonicOctahedron">code</a></p>
-          </article>
         </section>
 
         <section aria-labelledby="presentations">
