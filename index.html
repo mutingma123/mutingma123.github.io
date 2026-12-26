@@ -24,7 +24,7 @@
           <span>Muting Ma</span>
         </a>
         <div class="nav-links">
-          <a href="#biography">About</a>
+          <a href="#biography">Biography</a>
           <a href="#projects">Projects</a>
           <a href="#publications">Publications</a>
         </div>
@@ -72,14 +72,16 @@
       <div class="content-column">
         <section aria-labelledby="biography">
           <h2 id="biography">Biography</h2>
-          <p class="dropcap">I am a transportation and operations researcher at the Alabama Center for the Advancement of Artificial Intelligence at The University of Alabama. I earned my Ph.D. in transportation engineering from the University of Louisville, advised by Dr. Zhixia Li, with a dissertation on the optimal scheduling of connected and autonomous vehicles at reservation-based intersections. I was then a postdoctoral research associate at the University of Alabama&rsquo;s Institute of Data and Analytics, where I was lead researcher on the Alabama Mobility and Power Center project.</p>
-          <p>I build deterministic and stochastic optimization models, and the algorithms that solve them, for systems that must commit to decisions before uncertainty resolves. My work follows three connected directions:</p>
+          <p class="dropcap">I am a transportation and operations researcher at the Alabama Center for the Advancement of Artificial Intelligence at The University of Alabama. I earned my Ph.D. in transportation engineering from the University of Louisville, advised by Dr. Zhixia Li, with a dissertation on the optimal scheduling of connected and autonomous vehicles at reservation-based intersections. I was then a postdoctoral research associate at The University of Alabama&rsquo;s Institute of Data and Analytics, where I was lead researcher on the Alabama Mobility and Power Center project. I am also completing an M.S. in operations management at Alabama&rsquo;s Culverhouse College of Business.</p>
+          <p>I study how to make good decisions when time, money, or information is limited. I build optimization and statistical models for these decisions, write the algorithms that solve them, and test them with field data, public records, or simulation. My work falls into five groups.</p>
           <ul>
-            <li><strong>Optimization for mobility and energy systems:</strong> scheduling and trajectory optimization for connected and autonomous vehicles, using dynamic programming, dominance pruning, and mixed-integer programming, together with sparse learning on panel data to find what drives electric vehicle demand.</li>
-            <li><strong>Traffic safety analytics:</strong> a radar-based monitor that detects intersection conflicts by time to collision and was checked against video, intersection schedules priced by both delay and expected collision cost, and a scoping review of court monitoring for impaired driving.</li>
-            <li><strong>Operations research for AI systems:</strong> stochastic programs that decide which model handles each task in an AI-agent workflow and where a human should review, benchmark tasks that test AI agents on hard optimization problems, and stopping rules that find the best of many options with the least evaluation.</li>
+            <li><strong>Intersections for autonomous vehicles.</strong> Vehicles reserve their own time and space to cross, so no traffic signal is needed. <a href="https://doi.org/10.1111/itor.70223">DP<sup>2</sup></a> decides who crosses when. In the paper&rsquo;s tests, it cut computing time by 91% against an earlier exact method and by 99% against Gurobi, a commercial solver. Two other models plan how each vehicle moves: the <a href="https://doi.org/10.1016/j.trip.2021.100312">2021 model</a> does not fix arrival times in advance, and the <a href="https://doi.org/10.1016/j.trc.2023.104266">2023 model</a> maximizes speed. <a href="https://github.com/mutingma123/TRADE">TRADE</a> compares schedules by the cost of their delay and the expected cost of their collisions.</li>
+            <li><strong>Traffic safety.</strong> Three works cover vehicle tests, intersections, and courts. The first asks when a car that fails a run in an automatic emergency braking test should still pass. The second is IPSV, a radar system that finds near-crashes at intersections without waiting for crash records. The third reviews the evidence on court monitoring, in which observers follow impaired-driving cases, and on where AI could help them.</li>
+            <li><strong>Electric vehicles and charging.</strong> <a href="https://doi.org/10.1016/j.patcog.2025.111984">C2SLM</a>, a statistical model, selects the factors that best predict demand for electric vehicles and forecasts it. Two studies turn to paying for public chargers. One asks when a public agency should pay: as stations open, or after their use is known. The other asks how much each partner should pay when several organizations apply for a grant together.</li>
+            <li><strong>Rural health care.</strong> One study asks how a hub that receives referrals from rural clinics should plan each week: which patients to call, how much extra capacity to buy, and which follow-up visits to reserve before a storm or a staff absence disrupts the week. A tutorial explains how a rural clinic chooses its services and pays for them.</li>
+            <li><strong>AI systems.</strong> One study decides which AI model handles each task when AI agents pass work to one another, and where a person should review it. Another asks how little testing it takes to pick the best of several options, such as AI models. A third tests whether a detector of state-backed tweets works on a campaign it has never seen.</li>
           </ul>
-          <p>Recent work includes <a href="https://doi.org/10.1111/itor.70223">DP<sup>2</sup></a> (<em>International Transactions in Operational Research</em>, 2026), a dynamic program with dominance pruning that schedules a reservation-based intersection 91% faster than the prior dynamic program and 99% faster than Gurobi; <a href="https://doi.org/10.1016/j.patcog.2025.111984">C2SLM</a> (<em>Pattern Recognition</em>, 2025), a clustering-assisted sparse learning model for electric vehicle market demand; <a href="https://github.com/mutingma123/TRADE">TRADE</a>, open-source software that prices each intersection schedule by its delay and its expected collision cost; and <a href="#projects">rural referral continuity</a>, an operations research task on triage calls and capacity contracts under disruption, in review at the Terminal-Bench-Science benchmark for AI agents.</p>
+          <p>I also teach linear programming with an <a href="/simplex3d/">interactive 3D demo</a> and a set of <a href="https://github.com/mutingma123/LinearProgrammingonaPlatonicOctahedron">notebooks</a>. The <a href="#projects">project list</a> below gives a date, a description, and links for each work, newest first.</p>
           <p>I welcome comments, suggestions, and collaboration. Please <a href="mailto:muting.ma@outlook.com">reach out</a> if you would like to discuss a research question or a possible partnership.</p>
         </section>
 
@@ -92,7 +94,7 @@
             <li>
               <time datetime="2026-12-26">December 2026</time>
               <div class="work">
-                <p class="project-meta">Traffic safety</p>
+                <p class="project-meta">Traffic safety &middot; Research study and code</p>
                 <h3>Test design for automatic emergency braking</h3>
                 <p>Studies which failed runs a federal braking test can forgive, using 861 published test runs, exact calculations, and simulated fleets. A public comment to the National Highway Traffic Safety Administration summarizes the recommendation.</p>
                 <p class="work-latest"><strong>Latest:</strong> Finished the main analysis, tested the assumptions behind the simulations, recomputed the results independently, and wrote and submitted a full paper.</p>
@@ -102,7 +104,7 @@
             <li>
               <time datetime="2026-12-25">December 2026</time>
               <div class="work">
-                <p class="project-meta">Research study and benchmark task</p>
+                <p class="project-meta">Rural health care &middot; Research study and benchmark task</p>
                 <h3>Specialist care for rural referrals</h3>
                 <p>Plans the weekly triage calls, capacity contracts, and follow-up reservations of a rural referral hub under disruption. The benchmark task <em>Rural referral continuity</em> asks an AI agent to write that planner. Its proposal was approved in November 2026, and in December a domain reviewer placed the redesigned task in the Lite set of Terminal-Bench-Science, which holds sound tasks that current AI agents already solve.</p>
                 <p class="work-latest"><strong>Latest:</strong> Finished computer experiments that test a weekly planning method for protecting appointment times against a simpler rule, and revised the full paper.</p>
@@ -117,28 +119,25 @@
             <li>
               <time datetime="2026-12-25">December 2026</time>
               <div class="work">
+                <p class="project-meta">Electric vehicles and charging &middot; Research study</p>
                 <h3>Who pays for public charging when future use is uncertain</h3>
-                <p class="work-latest">Built a model, ran the main comparison on a test set of local councils, and drafted a paper while adding newly found studies.</p>
+                <p>Asks how much of a fixed public budget should pay for charging stations when they open, and how much should be held back until their use is known.</p>
+                <p class="work-latest"><strong>Latest:</strong> Built a model, ran the main comparison on a test set of local councils, and drafted a paper while adding newly found studies.</p>
               </div>
             </li>
             <li>
               <time datetime="2026-12-24">December 2026</time>
               <div class="work">
+                <p class="project-meta">Electric vehicles and charging &middot; Research study</p>
                 <h3>Joint bids for public electric vehicle charging funds</h3>
-                <p class="work-latest">Finished proofs and computer experiments on how the minimums set for individual partners affect a group's bid, and drafted a full paper with an online supplement.</p>
-              </div>
-            </li>
-            <li>
-              <time datetime="2026-12-24">December 2026</time>
-              <div class="work">
-                <h3>Stochastic programming for public charging investment</h3>
-                <p class="work-latest">Drafted a literature review of planning methods that account for an uncertain future, then narrowed its focus and read more studies on where and when to invest.</p>
+                <p>Asks how much of the private money each partner should have to pay when several organizations apply together for a public grant, before the agency knows their budgets.</p>
+                <p class="work-latest"><strong>Latest:</strong> Finished proofs and computer experiments on how the minimums set for individual partners affect a group's bid, and drafted a full paper with an online supplement.</p>
               </div>
             </li>
             <li>
               <time datetime="2026-12-16">December 2026</time>
               <div class="work">
-                <p class="project-meta">Evidence review &middot; with Beichen Yang and Jiaqi Gong</p>
+                <p class="project-meta">Traffic safety &middot; Evidence review &middot; with Beichen Yang and Jiaqi Gong</p>
                 <h3>Court monitoring for impaired driving</h3>
                 <p>A scoping review, in preparation, with a scripted and logged search and screening record: 3,167 unique records, 93 full texts assessed, and 81 reports included.</p>
                 <p class="work-latest"><strong>Latest:</strong> Finished screening and assessing past studies for a literature review, and rewrote the full paper around case outcomes that can be verified.</p>
@@ -151,7 +150,7 @@
             <li>
               <time datetime="2026-12-14">December 2026</time>
               <div class="work">
-                <p class="project-meta">Research code &middot; with Jiaqi Gong</p>
+                <p class="project-meta">AI systems &middot; Research study and code &middot; with Jiaqi Gong</p>
                 <h3>Model assignment and human review in AI-agent workflows</h3>
                 <p>A two-stage stochastic integer program that assigns a language model and a human-review decision to each task, to limit how far errors travel across handoffs. The code was released in November 2026.</p>
                 <p class="work-latest"><strong>Latest:</strong> Finished new experiments on simulated tasks and recorded agent runs, and revised the full paper to ask how the way steps connect should shape planning.</p>
@@ -165,7 +164,7 @@
             <li>
               <time datetime="2026-12-09">December 2026</time>
               <div class="work">
-                <p class="project-meta">Research study &middot; with Aparna Bhooshanan</p>
+                <p class="project-meta">AI systems &middot; Research study &middot; with Aparna Bhooshanan</p>
                 <h3>Detecting tweets from state-backed campaigns</h3>
                 <p>On an Iranian campaign absent from training, a logistic regression trained on Russian and Bangladeshi campaigns ranked state-backed above ordinary tweets with an AUC of 0.775 when given account-level features, against 0.576 without them (AUC is the chance that a random state-backed tweet scores above a random ordinary one). Open-weight language models reached at most 0.656 from the same metadata.</p>
                 <details class="more">
@@ -179,7 +178,7 @@
             <li>
               <time datetime="2026-11">November 2026</time>
               <div class="work">
-                <p class="project-meta">Tutorial</p>
+                <p class="project-meta">Rural health care &middot; Tutorial</p>
                 <h3>Clinic service and business model tutorial</h3>
                 <p>Tutorial 4, <em>Clinic Service and Business Model Development</em>, prepared for the IRHR&ndash;ALAAI Rural Health Transformation Challenge.</p>
                 <p class="project-links"><a href="https://byang12.github.io/rural-health-challenge/tutorials/tutorial-4.html">tutorial</a></p>
@@ -188,21 +187,21 @@
             <li>
               <time datetime="2026-11-12">November 2026</time>
               <div class="work">
-                <p class="project-meta">Research study &middot; with Jiaqi Gong</p>
+                <p class="project-meta">AI systems &middot; Research study &middot; with Jiaqi Gong</p>
                 <h3>Finding the best option with the least effort</h3>
-                <p>How little effort it takes to pick the best of several options with a guaranteed error rate.</p>
+                <p>Finds how little testing it takes to pick the best of several options with a guaranteed error rate.</p>
                 <p class="work-latest"><strong>Latest:</strong> Revised the full paper with formal proofs, an updated literature review, and a new experiment on choosing among AI language models, and submitted it.</p>
               </div>
             </li>
             <li>
               <time datetime="2026-10-13">October 2026</time>
               <div class="work">
-                <p class="project-meta">Open-source software</p>
+                <p class="project-meta">Intersections for autonomous vehicles &middot; Open-source software</p>
                 <h3>TRADE: intersection scheduling priced by delay and collision cost</h3>
-                <p>A Python and Gurobi tool that schedules connected and automated vehicles through a reservation-based intersection, validates the trajectories, and prices delay and expected collision cost against first-come-first-served, actuated-signal, and all-way-stop control. Version 0.1.0 was released in October 2026.</p>
+                <p>A Python and Gurobi tool that schedules connected and autonomous vehicles through a reservation-based intersection, validates the trajectories, and prices delay and expected collision cost against first-come-first-served, actuated-signal, and all-way-stop control. Version 0.1.0 was released in October 2026.</p>
                 <details class="more">
                   <summary>More</summary>
-                  <p>TRADE schedules connected and automated vehicles through a signal-free, reservation-based intersection in two stages. A mixed-integer program orders the conflict-cell events, and a linear program turns each schedule into smooth vehicle trajectories, which are then validated. Every schedule is priced by its delay and its expected collision cost at U.S. Department of Transportation benefit-cost values and compared with first-come-first-served, actuated-signal, and all-way-stop control. The collision figures are model outputs under an assumed arrival error, not measured crash frequencies.</p>
+                  <p>TRADE schedules connected and autonomous vehicles through a signal-free, reservation-based intersection in two stages. A mixed-integer program orders the conflict-cell events, and a linear program turns each schedule into smooth vehicle trajectories, which are then validated. Every schedule is priced by its delay and its expected collision cost at U.S. Department of Transportation benefit-cost values and compared with first-come-first-served, actuated-signal, and all-way-stop control. The collision figures are model outputs under an assumed arrival error, not measured crash frequencies.</p>
                 </details>
                 <p class="project-links"><a href="https://github.com/mutingma123/TRADE">code</a><a href="https://doi.org/10.5281/zenodo.23347048">Zenodo</a></p>
               </div>
@@ -210,7 +209,7 @@
             <li>
               <time datetime="2026-06">June 2026</time>
               <div class="work">
-                <p class="project-meta">Paper and companion code &middot; ITOR 2026</p>
+                <p class="project-meta">Intersections for autonomous vehicles &middot; Paper and companion code &middot; ITOR 2026</p>
                 <h3>DP<sup>2</sup>: dynamic programming with dominance pruning</h3>
                 <p>A Python framework for scheduling connected and autonomous vehicles at a reservation-based intersection. It compares dynamic programming with dominance pruning against the prior dynamic program and against Gurobi.</p>
                 <p class="project-links"><a href="https://github.com/mutingma123/ITOR_DP2">code</a><a href="https://doi.org/10.1111/itor.70223">paper</a></p>
@@ -219,7 +218,7 @@
             <li>
               <time datetime="2026-06">June 2026</time>
               <div class="work">
-                <p class="project-meta">Prototype demo</p>
+                <p class="project-meta">Teaching &middot; Prototype demo</p>
                 <h3>The simplex method on a polytope in &#8477;<sup>3</sup></h3>
                 <p>An interactive prototype that steps through the simplex method on a linear program in three variables. Each pivot shows the entering variable, the ratio test, and the move to the next vertex of the polytope, next to a 3D view that can be rotated.</p>
                 <a class="project-figure" href="/simplex3d/" aria-label="Open the interactive 3D simplex demo"><video src="/simplex3d/simplex-polytope-3d.mp4" width="968" height="726" autoplay muted loop playsinline preload="metadata" data-autoplay></video></a>
@@ -229,7 +228,7 @@
             <li>
               <time datetime="2025-12">December 2025</time>
               <div class="work">
-                <p class="project-meta">Notebooks</p>
+                <p class="project-meta">Teaching &middot; Notebooks</p>
                 <h3>Linear programming on a Platonic octahedron</h3>
                 <p>Three Jupyter notebooks that connect primal-dual theory, the simplex tableau, and 3D geometry on the octahedron, solved with Gurobi.</p>
                 <p class="project-links"><a href="https://github.com/mutingma123/LinearProgrammingonaPlatonicOctahedron">code</a></p>
@@ -238,7 +237,7 @@
             <li>
               <time datetime="2025-06">June 2025</time>
               <div class="work">
-                <p class="project-meta">Paper and companion code &middot; Pattern Recognition 2025</p>
+                <p class="project-meta">Electric vehicles and charging &middot; Paper and companion code &middot; Pattern Recognition 2025</p>
                 <h3>C2SLM: sparse learning for electric vehicle demand</h3>
                 <p>An R implementation of the correlation-based clustering-assisted sparse learning model. It selects features on panel data and forecasts electric vehicle market demand, and it grew out of the Alabama Mobility and Power Center project.</p>
                 <p class="project-links"><a href="https://github.com/mutingma123/C2SLM">code</a><a href="https://doi.org/10.1016/j.patcog.2025.111984">paper</a></p>
@@ -247,7 +246,7 @@
             <li>
               <time datetime="2022">2022</time>
               <div class="work">
-                <p class="project-meta">Agency research &middot; NCHRP IDEA Project 217 &middot; 2019&ndash;2022 &middot; with Zhixia Li</p>
+                <p class="project-meta">Traffic safety &middot; Agency research &middot; NCHRP IDEA Project 217 &middot; 2019&ndash;2022 &middot; with Zhixia Li</p>
                 <h3>IPSV: radar-based intersection safety monitoring</h3>
                 <p>Fuses four 24 GHz Doppler radars, detects conflicts by time to collision, and was field-tested at three Louisville intersections against video (4.8% time-to-collision error, 80% true-positive and 100% true-negative rates).</p>
                 <details class="more">
@@ -298,7 +297,7 @@
               &ldquo;<strong>A real-time proactive intersection safety monitoring and visualization system based on radar sensor data</strong>.&rdquo;
               <em>NCHRP IDEA Project 217</em>, Transportation Research Board, 2022.
               <span class="pub-links"><a href="https://onlinepubs.trb.org/onlinepubs/IDEA/FinalReports/Highway/NCHRP217.pdf">report</a><a href="https://www.trb.org/Main/Blurbs/182844.aspx">TRB page</a></span>
-              <span class="pub-note">Fuses 24 GHz Doppler radar tracks and detects conflicts by time to collision: 4.8% severity error, 80% true-positive rate, and 100% true-negative rate.</span>
+              <span class="pub-note">Fuses 24 GHz Doppler radar tracks and detects conflicts by time to collision: 4.8% average time-to-collision error, 80% true-positive rate, and 100% true-negative rate.</span>
             </li>
           </ul>
 
@@ -321,7 +320,8 @@
               <span class="pub-links"><a href="https://github.com/mutingma123/agent-workflow-review-planning">code</a></span>
             </li>
             <li><strong>Muting Ma</strong>*, Beichen Yang, and Jiaqi Gong. A scoping review of court monitoring for impaired driving and of where AI can assist it. In preparation.</li>
-            <li>A manuscript on setting each member&rsquo;s minimum contribution when a consortium of automakers bids for public electric vehicle charging funds. In preparation.</li>
+            <li>A manuscript on how much each partner should pay when several organizations apply together for a public grant, such as one for electric vehicle charging. In preparation.</li>
+            <li>A manuscript on when a public agency should pay for charging stations if their future use is uncertain. In preparation.</li>
             <li>A manuscript on planning specialist capacity at a rural referral hub under disruption. In preparation.</li>
           </ul>
         </section>
@@ -445,7 +445,7 @@
         <section aria-labelledby="education">
           <h2 id="education">Education</h2>
           <ul class="plain-list">
-            <li>M.S., Operations Management, Culverhouse College of Business, The University of Alabama, USA. 2027
+            <li>M.S., Operations Management, Culverhouse College of Business, The University of Alabama, USA. Expected 2027
               <ul>
                 <li>GPA: 3.657/4.0 over the first 35 credit hours</li>
                 <li>Coursework: Management Science and Spreadsheet Modeling (OM 500), Linear Programming (OM 600), Stochastic Decision Models (OM 601), Integer Modeling and Optimization (OM 603), Operations Scheduling (OM 522), Inventory Management (OM 523), Mathematical Statistics I (ST 554), Statistical Methods (ST 560), Predictive Modeling with Business Applications (BAN 501), Game Theory (EC 660)</li>
@@ -479,7 +479,7 @@
           <h2 id="service">Service</h2>
           <ul class="plain-list">
             <li>Journal reviewer: <em>International Transactions in Operational Research</em>; <em>IEEE Transactions on Intelligent Transportation Systems</em>; <em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em>; <em>Scientific Data</em>; <em>Soft Computing</em>; <em>PLOS One</em>; <em>Frontiers in Artificial Intelligence</em>; <em>Journal of Medical Internet Research</em>; <em>International Journal of Energy Research</em>; <em>Energy Engineering</em>; <em>Energy Systems</em></li>
-            <li>Conference reviewer: Transportation Research Board 103rd Annual Meeting; INFORMS Transportation Science and Logistics Society Second Triennial Conference; 18th to 23rd COTA International Conference of Transportation Professionals; COTA International Symposium for Emerging Technologies, 2019</li>
+            <li>Conference reviewer: Transportation Research Board 103rd Annual Meeting; INFORMS Transportation Science and Logistics Society Second Triennial Conference; 18th to 23rd COTA International Conference of Transportation Professionals; COTA ISETT 2019</li>
             <li>Member, INFORMS and the Transportation Research Board</li>
           </ul>
         </section>
