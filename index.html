@@ -77,7 +77,7 @@
           <ul>
             <li><strong>Intersections for autonomous vehicles.</strong> Vehicles reserve their own time and space to cross, so no traffic signal is needed. <a href="https://doi.org/10.1111/itor.70223">DP<sup>2</sup></a> decides who crosses when. In the paper&rsquo;s tests, it cut computing time by 91% against an earlier exact method and by 99% against Gurobi, a commercial solver. Two other models plan how each vehicle moves: the <a href="https://doi.org/10.1016/j.trip.2021.100312">2021 model</a> does not fix arrival times in advance, and the <a href="https://doi.org/10.1016/j.trc.2023.104266">2023 model</a> maximizes speed. <a href="https://github.com/mutingma123/TRADE">TRADE</a> compares schedules by the cost of their delay and the expected cost of their collisions.</li>
             <li><strong>Traffic safety.</strong> Three works cover vehicle tests, intersections, and courts. The first asks when a car that fails a run in an automatic emergency braking test should still pass. The second is IPSV, a radar system that finds near-crashes at intersections without waiting for crash records. The third reviews the evidence on court monitoring, in which observers follow impaired-driving cases, and on where AI could help them.</li>
-            <li><strong>Electric vehicles and charging.</strong> <a href="https://doi.org/10.1016/j.patcog.2025.111984">C2SLM</a>, a statistical model, selects the factors that best predict demand for electric vehicles and forecasts it. Two studies turn to paying for public chargers. One asks when a public agency should pay: as stations open, or after their use is known. The other asks how much each partner should pay when several organizations apply for a grant together.</li>
+            <li><strong>Electric vehicles and charging.</strong> <a href="https://doi.org/10.1016/j.patcog.2025.111984">C2SLM</a>, a statistical model, selects the factors that best predict demand for electric vehicles and forecasts it. Two studies turn to paying for public chargers. One asks which grant terms keep the most stations open for a fixed budget, such as a payment for each year that a station stays open. The other asks how much each partner should pay when several organizations apply for a grant together.</li>
             <li><strong>Rural health care.</strong> One study asks how a hub that receives referrals from rural clinics should plan each week: which patients to call, how much extra capacity to buy, and which follow-up visits to reserve before a storm or a staff absence disrupts the week. A tutorial explains how a rural clinic chooses its services and pays for them.</li>
             <li><strong>AI systems.</strong> One study decides which AI model handles each task when AI agents pass work to one another, and where a person should review it. Another asks how little testing it takes to pick the best of several options, such as AI models. A third tests whether a detector of state-backed tweets works on a campaign it has never seen.</li>
           </ul>
@@ -291,18 +291,16 @@
             </li>
           </ul>
 
-          <p class="sub-label">Technical report</p>
+          <p class="sub-label">Journal manuscripts under review</p>
           <ul class="pub-list">
-            <li>Zhixia Li and <strong>Muting Ma</strong>.
-              &ldquo;<strong>A real-time proactive intersection safety monitoring and visualization system based on radar sensor data</strong>.&rdquo;
-              <em>NCHRP IDEA Project 217</em>, Transportation Research Board, 2022.
-              <span class="pub-links"><a href="https://onlinepubs.trb.org/onlinepubs/IDEA/FinalReports/Highway/NCHRP217.pdf">report</a><a href="https://www.trb.org/Main/Blurbs/182844.aspx">TRB page</a></span>
-              <span class="pub-note">Fuses 24 GHz Doppler radar tracks and detects conflicts by time to collision: 4.8% average time-to-collision error, 80% true-positive rate, and 100% true-negative rate.</span>
+            <li>Authors anonymized for review.
+              &ldquo;<strong>Setting minimum contributions in joint grants: a robust optimization approach</strong>.&rdquo;
+              Submitted to <em>Journal of the Operational Research Society</em>, December 2026.
             </li>
-          </ul>
-
-          <p class="sub-label">Under review and in preparation</p>
-          <ul class="pub-list">
+            <li>Authors anonymized for review.
+              &ldquo;<strong>Paying charging stations to stay open: contract terms for public grants</strong>.&rdquo;
+              Submitted to <em>Research in Transportation Economics</em>, December 2026.
+            </li>
             <li><strong>Muting Ma</strong>.
               &ldquo;<strong>Automatic emergency braking tests should repeat every condition and never forgive missed braking</strong>.&rdquo;
               Submitted to <em>Reliability Engineering &amp; System Safety</em>, December 2026.
@@ -317,15 +315,44 @@
               &ldquo;<strong>TRADE: two-stage biobjective reservation-based intersection analysis of socioeconomic delay and exposure costs for connected and automated vehicles</strong>.&rdquo;
               Under review at <em>Journal of Intelligent Transportation Systems</em>, submitted October 2026.
             </li>
+          </ul>
+
+          <p class="sub-label">Conference abstracts under review</p>
+          <ul class="pub-list">
+            <li>Authors anonymized for review.
+              &ldquo;<strong>Paying charging stations to stay open: contract terms for public grants</strong>.&rdquo;
+              Submitted in December 2026 to the 68th Transportation Research Forum, Kansas City, MO, April 2027.
+            </li>
+            <li>Authors anonymized for review.
+              &ldquo;<strong>When a minimum contribution becomes a maximum bid</strong>.&rdquo;
+              Submitted in December 2026 to the 2027 INFORMS Manufacturing and Service Operations Management Conference, Banff, Canada, June 2027.
+            </li>
+          </ul>
+
+          <p class="sub-label">Manuscripts in preparation</p>
+          <ul class="pub-list">
             <li><strong>Muting Ma</strong> and Jiaqi Gong.
               &ldquo;<strong>Topology-aware model assignment and human oversight for limiting error cascades in AI-agent workflows</strong>.&rdquo;
-              In preparation for <em>Autonomous Agents and Multi-Agent Systems</em>.
+              For <em>Autonomous Agents and Multi-Agent Systems</em>.
               <span class="pub-links"><a href="https://github.com/mutingma123/agent-workflow-review-planning">code</a></span>
             </li>
-            <li><strong>Muting Ma</strong>*, Beichen Yang, and Jiaqi Gong. A scoping review of court monitoring for impaired driving and of where AI can assist it. In preparation.</li>
-            <li>A manuscript on how much each partner should pay when several organizations apply together for a public grant, such as one for electric vehicle charging. In preparation.</li>
-            <li>A manuscript on when a public agency should pay for charging stations if their future use is uncertain. In preparation.</li>
-            <li>A manuscript on planning specialist capacity at a rural referral hub under disruption. In preparation.</li>
+            <li><strong>Muting Ma</strong>*, Beichen Yang, and Jiaqi Gong. A scoping review of court monitoring for impaired driving and of where AI can assist it.</li>
+            <li>A manuscript on planning specialist capacity at a rural referral hub under disruption.</li>
+          </ul>
+
+          <p class="sub-label">Technical report and public comment</p>
+          <ul class="pub-list">
+            <li><strong>Muting Ma</strong>.
+              Public comment on repeated runs in emergency braking tests.
+              National Highway Traffic Safety Administration, Docket NHTSA-2026-2476, December 2026.
+              <span class="pub-links"><a href="https://www.regulations.gov/docket/NHTSA-2026-2476">docket</a></span>
+            </li>
+            <li>Zhixia Li and <strong>Muting Ma</strong>.
+              &ldquo;<strong>A real-time proactive intersection safety monitoring and visualization system based on radar sensor data</strong>.&rdquo;
+              <em>NCHRP IDEA Project 217</em>, Transportation Research Board, 2022.
+              <span class="pub-links"><a href="https://onlinepubs.trb.org/onlinepubs/IDEA/FinalReports/Highway/NCHRP217.pdf">report</a><a href="https://www.trb.org/Main/Blurbs/182844.aspx">TRB page</a></span>
+              <span class="pub-note">Fuses 24 GHz Doppler radar tracks and detects conflicts by time to collision: 4.8% average time-to-collision error, 80% true-positive rate, and 100% true-negative rate.</span>
+            </li>
           </ul>
         </section>
 
