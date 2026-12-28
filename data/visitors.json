@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-26T20:02:54Z",
+  "updated": "2026-12-28T01:34:50Z",
   "since": "2026-12-01",
-  "total": 46,
+  "total": 47,
   "countries": [
     {
       "code": "US",
       "name": "United States",
-      "count": 45,
+      "count": 46,
       "regions": [
         {
           "name": "Alabama",
-          "count": 33,
+          "count": 34,
           "cities": [
             {
               "name": "Tuscaloosa",
-              "count": 3
+              "count": 4
             }
           ]
         },
