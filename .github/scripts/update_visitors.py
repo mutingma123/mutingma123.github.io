@@ -14,15 +14,15 @@ Environment:
   GOATCOUNTER_TOKEN  an API token with the "read statistics" permission
 """
 import datetime
+import http.client
 import json
 import os
 import re
+import ssl
 import sys
 import time
 import unicodedata
-import urllib.error
 import urllib.parse
-import urllib.request
 
 SITE = os.environ.get("GOATCOUNTER_SITE", "").strip()
 TOKEN = os.environ.get("GOATCOUNTER_TOKEN", "").strip()
@@ -30,34 +30,102 @@ SINCE = "2026-12-01"
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data")
 OUT = os.path.join(DATA, "visitors.json")
 PAUSE = 0.35  # GoatCounter allows four requests a second.
+CONNECT_ATTEMPTS = 35
+CONNECT_BUDGET_SECONDS = 90.0
+HTTP_ATTEMPTS = 5
+RETRYABLE_STATUSES = (404, 429, 500, 502, 503, 504)
+
+_connection = None
+_ssl_context = ssl.create_default_context()
+
+
+def _close_connection():
+    global _connection
+    if _connection is not None:
+        try:
+            _connection.close()
+        except OSError:
+            pass
+        _connection = None
+
+
+def _request(target, headers):
+    """Send one GET request over a reused HTTPS connection."""
+    global _connection
+    if _connection is None:
+        _connection = http.client.HTTPSConnection(
+            f"{SITE}.goatcounter.com", timeout=30, context=_ssl_context
+        )
+    try:
+        _connection.request("GET", target, headers=headers)
+        response = _connection.getresponse()
+        body = response.read()
+        status = response.status
+        retry_after = response.getheader("Retry-After") or response.getheader("X-Rate-Limit-Reset")
+        if response.will_close or (response.getheader("Connection") or "").lower() == "close":
+            _close_connection()
+        return status, body, retry_after
+    except Exception:
+        _close_connection()
+        raise
+
+
+def _retry_delay(retry_after, default_delay):
+    if retry_after:
+        try:
+            return max(default_delay, min(float(retry_after), 30.0))
+        except ValueError:
+            pass
+    return default_delay
 
 
 def get(path, **params):
-    url = f"https://{SITE}.goatcounter.com/api/v0/{path}?{urllib.parse.urlencode(params)}"
-    request = urllib.request.Request(url, headers={
+    query = urllib.parse.urlencode(params)
+    target = f"/api/v0/{path}?{query}" if query else f"/api/v0/{path}"
+    headers = {
         "Authorization": f"Bearer {TOKEN}",
         "Content-Type": "application/json",
         "User-Agent": "visitor-map-updater",
-    })
-    # GoatCounter has twice answered 404 "not found" to the first request made
-    # after the token had gone unused for a day, and 200 to the same request
-    # moments later. So a 404 is retried, like a rate limit or a server error.
-    attempts = 5
-    for attempt in range(attempts):
+        "Connection": "keep-alive",
+    }
+    # GoatCounter's edge sometimes resets new TLS handshakes before replying,
+    # while an established keep-alive connection handles later requests cleanly.
+    # GoatCounter has also answered 404 "not found" to the first request made
+    # after the token went unused for a day, and 200 moments later.
+    deadline = time.monotonic() + CONNECT_BUDGET_SECONDS
+    connect_errors = 0
+    http_errors = 0
+    while True:
         try:
-            with urllib.request.urlopen(request, timeout=30) as response:
-                return json.load(response)
-        except urllib.error.HTTPError as error:
-            if error.code in (404, 429, 500, 502, 503, 504) and attempt < attempts - 1:
-                time.sleep(2 + attempt * 3)
+            status, body, retry_after = _request(target, headers)
+        except (OSError, http.client.HTTPException) as error:
+            connect_errors += 1
+            if connect_errors < CONNECT_ATTEMPTS and time.monotonic() < deadline:
+                delay = min(0.5 + 0.25 * (connect_errors - 1), 2.0)
+                time.sleep(min(delay, max(0.0, deadline - time.monotonic())))
                 continue
-            detail = error.read().decode("utf-8", "replace")[:300]
-            sys.exit(f"GoatCounter answered {error.code} for {path}: {detail}")
-        except (urllib.error.URLError, TimeoutError) as error:
-            if attempt < attempts - 1:
-                time.sleep(2 + attempt * 3)
-                continue
-            sys.exit(f"Could not reach GoatCounter for {path}: {error}")
+            sys.exit(f"Could not reach GoatCounter for {path} after {connect_errors} attempts: {error}")
+
+        if 200 <= status < 300:
+            try:
+                return json.loads(body)
+            except ValueError as error:
+                http_errors += 1
+                if http_errors < HTTP_ATTEMPTS:
+                    time.sleep(2 + (http_errors - 1) * 3)
+                    continue
+                sys.exit(f"GoatCounter returned invalid JSON for {path}: {error}")
+
+        if status in RETRYABLE_STATUSES and http_errors < HTTP_ATTEMPTS - 1:
+            delay = 2 + http_errors * 3
+            if status == 429:
+                delay = _retry_delay(retry_after, delay)
+            http_errors += 1
+            time.sleep(delay)
+            continue
+
+        detail = body.decode("utf-8", "replace")[:300]
+        sys.exit(f"GoatCounter answered {status} for {path}: {detail}")
 
 
 def diagnose():
@@ -71,22 +139,31 @@ def diagnose():
                  f"stats/locations?{window}", f"stats/locations?limit=100&offset=0&{window}",
                  f"stats/locations/US?{window}", "stats/browsers", "paths"):
         for with_type in (True, False):
-            headers = {"Authorization": f"Bearer {TOKEN}", "User-Agent": "visitor-map-updater"}
+            headers = {
+                "Authorization": f"Bearer {TOKEN}",
+                "User-Agent": "visitor-map-updater",
+                "Connection": "keep-alive",
+            }
             if with_type:
                 headers["Content-Type"] = "application/json"
-            request = urllib.request.Request(f"https://{SITE}.goatcounter.com/api/v0/{path}", headers=headers)
-            try:
-                with urllib.request.urlopen(request, timeout=30) as response:
-                    body = json.load(response)
-                    rows = body.get("stats")
-                    note = f"ok, {len(rows)} rows" if isinstance(rows, list) else "ok"
-                    status = response.status
-            except urllib.error.HTTPError as error:
-                status = error.code
+            status, note = "ERR", ""
+            for attempt in range(CONNECT_ATTEMPTS):
                 try:
-                    note = str(json.loads(error.read().decode("utf-8", "replace")).get("error"))[:120]
-                except ValueError:
-                    note = "unreadable error"
+                    status, body, _ = _request(f"/api/v0/{path}", headers)
+                    if 200 <= status < 300:
+                        data = json.loads(body)
+                        rows_data = data.get("stats")
+                        note = f"ok, {len(rows_data)} rows" if isinstance(rows_data, list) else "ok"
+                    else:
+                        try:
+                            note = str(json.loads(body).get("error"))[:120]
+                        except ValueError:
+                            note = "unreadable error"
+                    break
+                except (OSError, http.client.HTTPException) as error:
+                    note = str(error)[:120]
+                    if attempt < CONNECT_ATTEMPTS - 1:
+                        time.sleep(min(0.5 + 0.25 * attempt, 2.0))
             print(f"{status}  content-type={'yes' if with_type else 'no '}  {path.split('?')[0]}{' +window' if '?' in path else ''}{' +limit' if 'limit=' in path else ''}  {note}")
             time.sleep(0.6)
 
@@ -262,4 +339,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        _close_connection()
