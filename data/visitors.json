@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-29T18:42:34Z",
+  "updated": "2026-12-31T22:48:36Z",
   "since": "2026-12-01",
-  "total": 49,
+  "total": 50,
   "countries": [
     {
       "code": "US",
       "name": "United States",
-      "count": 48,
+      "count": 49,
       "regions": [
         {
           "name": "Alabama",
@@ -47,6 +47,16 @@
         {
           "name": "New York",
           "count": 1
+        },
+        {
+          "name": "North Carolina",
+          "count": 1,
+          "cities": [
+            {
+              "name": "Hope Mills",
+              "count": 1
+            }
+          ]
         },
         {
           "name": "Virginia",
